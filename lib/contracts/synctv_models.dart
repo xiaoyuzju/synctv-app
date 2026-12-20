@@ -1479,6 +1479,8 @@ class RoomMemberPermissions {
   static const int viewChatHistory = 1 << 4;
   static const int useVoiceChat = 1 << 5;
   static const int useP2pMedia = 1 << 6;
+  static const int controlPlaybackState = 1 << 10;
+  static const int navigatePlayback = 1 << 11;
   static const int all =
       sendChatMessages |
       manageOwnMedia |
@@ -1486,7 +1488,9 @@ class RoomMemberPermissions {
       viewMembers |
       viewChatHistory |
       useVoiceChat |
-      useP2pMedia;
+      useP2pMedia |
+      controlPlaybackState |
+      navigatePlayback;
 
   static const List<int> values = [
     sendChatMessages,
@@ -1496,6 +1500,8 @@ class RoomMemberPermissions {
     viewChatHistory,
     useVoiceChat,
     useP2pMedia,
+    controlPlaybackState,
+    navigatePlayback,
   ];
 }
 

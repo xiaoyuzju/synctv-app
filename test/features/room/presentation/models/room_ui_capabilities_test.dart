@@ -7,6 +7,26 @@ import 'package:synctv_app/src/generated/proto/common.pbenum.dart'
 
 void main() {
   group('RoomUiCapabilities', () {
+    test('members can pause and switch independently without moderation', () {
+      const control = RoomMemberPermissions.controlPlaybackState;
+      const navigate = RoomMemberPermissions.navigatePlayback;
+      expect(
+        SyncTvRoomSettings().effectiveMemberPermissions & (control | navigate),
+        control | navigate,
+      );
+      for (final denied in [control, navigate]) {
+        final settings = SyncTvRoomSettings(memberRemovedPermissions: denied);
+        final selected =
+            settings.effectiveMemberPermissions & (control | navigate);
+        final capabilities = _capabilities(permissions: selected);
+        expect(capabilities.canControlPlaybackState, denied != control);
+        expect(capabilities.canNavigatePlayback, denied != navigate);
+        expect(capabilities.canRemoveMembers, isFalse);
+        expect(capabilities.canManageRoomSettings, isFalse);
+        expect(capabilities.canDeleteMedia, isFalse);
+      }
+    });
+
     test(
       'room chat switch blocks sending for members, creators and admins',
       () {

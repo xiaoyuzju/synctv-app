@@ -17,6 +17,8 @@ extension RoomPermissionLocalizations on AppLocalizations {
     RoomMemberPermissions.viewChatHistory => viewChatHistory,
     RoomMemberPermissions.useVoiceChat => voiceChat,
     RoomMemberPermissions.useP2pMedia => p2pMedia,
+    RoomMemberPermissions.controlPlaybackState => playbackControl,
+    RoomMemberPermissions.navigatePlayback => roomPermissionNavigatePlayback,
     _ => permission.toString(),
   };
 

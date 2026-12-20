@@ -21,13 +21,25 @@ void main() {
         'View chat history',
         'Voice chat',
         'P2P media delivery',
+        'Playback control',
+        'Navigate playback',
       ],
     );
     expect(
       RoomMemberPermissions.values
           .map(chinese.roomMemberPermissionLabel)
           .toList(),
-      ['发送聊天/弹幕', '添加媒体', '浏览媒体库', '查看成员列表', '查看聊天历史', '语音聊天', 'P2P 媒体传输'],
+      [
+        '发送聊天/弹幕',
+        '添加媒体',
+        '浏览媒体库',
+        '查看成员列表',
+        '查看聊天历史',
+        '语音聊天',
+        'P2P 媒体传输',
+        '播放控制',
+        '切换播放内容',
+      ],
     );
   });
 

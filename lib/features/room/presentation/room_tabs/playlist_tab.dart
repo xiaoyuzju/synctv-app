@@ -764,7 +764,7 @@ mixin _RoomPlaylistTab on _RoomScreenBase {
     final canActivate = PlaylistSelectionPolicy.canActivate(
       entry: entry,
       viewerId: _currentUser?.id ?? '',
-      canControlPlayback: _canControlPlaybackState,
+      canControlPlayback: _canNavigatePlayback,
     );
     final intent = PlaylistSelectionPolicy.tapIntent(
       entry: entry,
@@ -842,7 +842,7 @@ mixin _RoomPlaylistTab on _RoomScreenBase {
     if (!PlaylistSelectionPolicy.canActivate(
       entry: entry,
       viewerId: _currentUser?.id ?? '',
-      canControlPlayback: _canControlPlaybackState,
+      canControlPlayback: _canNavigatePlayback,
     )) {
       return Theme.of(context).disabledColor;
     }
@@ -1049,7 +1049,7 @@ mixin _RoomPlaylistTab on _RoomScreenBase {
   }
 
   Future<void> _switchMedia(RoomMediaEntry entry) async {
-    if (!_canControlPlaybackState) return;
+    if (!_canNavigatePlayback) return;
     try {
       final currentPlaylist = _playlistStack.isEmpty
           ? null
