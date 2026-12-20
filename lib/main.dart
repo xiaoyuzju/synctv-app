@@ -35,6 +35,7 @@ import 'package:synctv_app/features/room/data/room_realtime_connection.dart';
 import 'package:synctv_app/features/room/data/room_realtime_engine.dart';
 import 'package:synctv_app/features/room/data/webtransport_room_realtime_channel.dart';
 import 'package:synctv_app/features/room/data/shared_preferences_playback_mode_store.dart';
+import 'package:synctv_app/features/room/data/fnos_playback_preferences.dart';
 import 'package:synctv_app/features/room/data/shared_preferences_player_volume_store.dart';
 import 'package:synctv_app/features/room/data/shared_preferences_playback_overlay_store.dart';
 import 'package:synctv_app/features/room/data/synctv_room_session_gateway.dart';
@@ -67,6 +68,7 @@ void main(List<String> args) {
   );
   final playbackModePreferences = PlaybackModePreferencesController(
     store: const SharedPreferencesPlaybackModeStore(),
+    openFnosStore: FnosPlaybackPreferences.open,
   );
   final playerVolumePreferences = PlayerVolumePreferencesController(
     store: const SharedPreferencesPlayerVolumeStore(),

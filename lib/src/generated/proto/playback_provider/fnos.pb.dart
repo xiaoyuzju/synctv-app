@@ -31,6 +31,7 @@ class GetFnosResourceRequest extends $pb.GeneratedMessage {
     $fixnum.Int64? exp,
     $core.String? range,
     $core.bool? head,
+    $core.int? burnSubtitle,
   }) {
     final result = create();
     if (version != null) result.version = version;
@@ -42,6 +43,7 @@ class GetFnosResourceRequest extends $pb.GeneratedMessage {
     if (exp != null) result.exp = exp;
     if (range != null) result.range = range;
     if (head != null) result.head = head;
+    if (burnSubtitle != null) result.burnSubtitle = burnSubtitle;
     return result;
   }
 
@@ -68,6 +70,8 @@ class GetFnosResourceRequest extends $pb.GeneratedMessage {
     ..aInt64(7, _omitFieldNames ? '' : 'exp')
     ..aOS(8, _omitFieldNames ? '' : 'range')
     ..aOB(9, _omitFieldNames ? '' : 'head')
+    ..aI(10, _omitFieldNames ? '' : 'burnSubtitle',
+        fieldType: $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -170,6 +174,16 @@ class GetFnosResourceRequest extends $pb.GeneratedMessage {
   $core.bool hasHead() => $_has(8);
   @$pb.TagNumber(9)
   void clearHead() => $_clearField(9);
+
+  /// Index in this playback version's FNOS subtitle_tracks.
+  @$pb.TagNumber(10)
+  $core.int get burnSubtitle => $_getIZ(9);
+  @$pb.TagNumber(10)
+  set burnSubtitle($core.int value) => $_setUnsignedInt32(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasBurnSubtitle() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearBurnSubtitle() => $_clearField(10);
 }
 
 class FnosResourceResponse extends $pb.GeneratedMessage {

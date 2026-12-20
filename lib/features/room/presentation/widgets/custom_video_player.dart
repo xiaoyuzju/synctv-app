@@ -49,6 +49,9 @@ class CustomVideoPlayer extends StatefulWidget {
   final DanmakuController? danmakuController;
   final Map<String, dynamic>? subtitles;
   final String playbackResourceIdentity;
+  final Map<int, String> burnTracks;
+  final int? burnedSubtitle;
+  final void Function(int?, String?)? onBurnChange;
   final SubtitleSelectionController? subtitleSelection;
   final PlaybackResourceLocalizer? resolveSubtitleResource;
   final VoidCallback? onSubtitleP2pDeactivated;
@@ -113,6 +116,9 @@ class CustomVideoPlayer extends StatefulWidget {
     this.danmakuController,
     this.subtitles,
     this.playbackResourceIdentity = '',
+    this.burnTracks = const {},
+    this.burnedSubtitle,
+    this.onBurnChange,
     this.subtitleSelection,
     this.resolveSubtitleResource,
     this.onSubtitleP2pDeactivated,
@@ -1650,11 +1656,16 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
       widget.playbackResourceIdentity,
     );
     _selectedSubtitleKey = selection?.key;
-    _subtitlesDisabled = selection?.disabled ?? false;
+    _subtitlesDisabled =
+        widget.burnedSubtitle != null || (selection?.disabled ?? false);
     unawaited(_reloadSubtitleForPlaybackSelection());
   }
 
   void _selectSubtitle(String? key) {
+    if (widget.burnedSubtitle != null) {
+      widget.onBurnChange?.call(null, key);
+      return;
+    }
     final selection = widget.subtitleSelection;
     if (selection != null) {
       selection.select(widget.playbackResourceIdentity, key);
@@ -1752,7 +1763,8 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
         oldSubtitleDelivery != null &&
         nextSubtitleDelivery != null &&
         oldSubtitleDelivery.swarmId != nextSubtitleDelivery.swarmId;
-    if (widget.playbackResourceIdentity != oldWidget.playbackResourceIdentity) {
+    if (widget.playbackResourceIdentity != oldWidget.playbackResourceIdentity ||
+        widget.burnedSubtitle != oldWidget.burnedSubtitle) {
       _restoreSubtitleSelection();
     } else if (subtitleResourceChanged) {
       unawaited(_reloadSubtitleForPlaybackSelection());
@@ -1847,7 +1859,20 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
 
     String? defaultKey;
     for (final key in subtitles.keys) {
-      if (key.toLowerCase().contains('zh') ||
+      final value = subtitles[key];
+      final language = (value is Map ? value['language'] : null)
+          ?.toString()
+          .toLowerCase();
+      if (const {
+            'zh',
+            'zh-cn',
+            'zh-hans',
+            'zho',
+            'chi',
+            'chs',
+            'cmn',
+          }.contains(language) ||
+          key.toLowerCase().contains('zh') ||
           key.toLowerCase().contains('chi') ||
           key.toLowerCase().contains('中')) {
         defaultKey = key;
@@ -2976,7 +3001,8 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
   }
 
   void _showSubtitleMenu() {
-    final hasSubtitles = widget.subtitles?.isNotEmpty == true;
+    final hasSubtitles =
+        widget.subtitles?.isNotEmpty == true || widget.burnTracks.isNotEmpty;
     if (!hasSubtitles) return;
 
     showAppBottomSheet<void>(
@@ -3025,13 +3051,28 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
                 _PlayerSubtitleSelectionRow(
                   icon: Icons.subtitles_off_rounded,
                   label: context.l10n.disableSubtitles,
-                  selected: _subtitlesDisabled || _selectedSubtitleKey == null,
+                  selected:
+                      widget.burnedSubtitle == null &&
+                      (_subtitlesDisabled || _selectedSubtitleKey == null),
                   onPressed: () {
                     _selectSubtitle(null);
                     Navigator.pop(context);
                   },
                 ),
-                for (final e in widget.subtitles!.entries)
+                for (final e in widget.burnTracks.entries)
+                  _PlayerSubtitleSelectionRow(
+                    icon: Icons.closed_caption_rounded,
+                    label: e.value,
+                    selected: e.key == widget.burnedSubtitle,
+                    onPressed: () {
+                      if (e.key != widget.burnedSubtitle) {
+                        widget.onBurnChange?.call(e.key, null);
+                      }
+                      Navigator.pop(context);
+                    },
+                  ),
+                for (final e
+                    in (widget.subtitles ?? const <String, dynamic>{}).entries)
                   _PlayerSubtitleSelectionRow(
                     icon: Icons.closed_caption_rounded,
                     label: subtitleDisplayLabel(e.key, e.value),
@@ -4015,7 +4056,9 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer>
                                           dismissOnSwitch: false,
                                           visible: visibility.showVolume,
                                         ),
-                                      if (widget.subtitles?.isNotEmpty == true)
+                                      if (widget.subtitles?.isNotEmpty ==
+                                              true ||
+                                          widget.burnTracks.isNotEmpty)
                                         (
                                           label: context.l10n.subtitles,
                                           icon: Icons.closed_caption_rounded,

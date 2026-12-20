@@ -336,6 +336,21 @@ class P2pResourceDelivery {
 }
 
 class SyncTvPlaybackUrlOption {
+  final String? fnosAudioGuid;
+  String get qualityLabel {
+    if (fnosAudioGuid == null) {
+      return name.isEmpty || name == 'Original' ? '原画' : name;
+    }
+    final size = int.tryParse(resolution) == null
+        ? resolution
+        : '${resolution}p';
+    if (bitrate == null || bitrate! <= 0) return size;
+    final rate = (bitrate! / 1000000)
+        .toStringAsFixed(2)
+        .replaceFirst(RegExp(r'\.?0+$'), '');
+    return '$size · $rate Mbps';
+  }
+
   final String name;
   final String url;
   final String format;
@@ -349,6 +364,7 @@ class SyncTvPlaybackUrlOption {
   final P2pResourceDelivery? p2pDelivery;
 
   const SyncTvPlaybackUrlOption({
+    this.fnosAudioGuid,
     required this.name,
     required this.url,
     this.format = '',
@@ -391,6 +407,32 @@ class SyncTvPlaybackUrlOption {
 }
 
 class SyncTvPlaybackModeOption {
+  final String fnosFile;
+  final Map<int, String> burnTracks;
+  final Map<String, String> audioLabels;
+  bool get hasFnosTranscodes => urls.any((url) => url.fnosAudioGuid != null);
+  List<int> qualityIndices(int selected) {
+    final audio =
+        urls[selected].fnosAudioGuid ??
+        urls.where((u) => u.fnosAudioGuid != null).firstOrNull?.fnosAudioGuid;
+    return [
+      for (final (i, url) in urls.indexed)
+        if (url.fnosAudioGuid == null || url.fnosAudioGuid == audio) i,
+    ];
+  }
+
+  Map<String, int> audioIndices(int selected) {
+    final current = urls[selected];
+    if (current.fnosAudioGuid == null) return {};
+    return {
+      for (final (i, url) in urls.indexed)
+        if (url.fnosAudioGuid != null &&
+            current.resolution == url.resolution &&
+            current.bitrate == url.bitrate)
+          url.fnosAudioGuid!: i,
+    };
+  }
+
   final String key;
   final String format;
   final List<SyncTvPlaybackUrlOption> urls;
@@ -403,6 +445,9 @@ class SyncTvPlaybackModeOption {
   final Map<String, String> streamDanmuHeaders;
 
   const SyncTvPlaybackModeOption({
+    this.fnosFile = '',
+    this.burnTracks = const {},
+    this.audioLabels = const {},
     required this.key,
     this.format = '',
     this.urls = const [],
@@ -676,7 +721,24 @@ class RoomMediaEntry {
     return mode.urls[index];
   }
 
+  String get subtitlePreferenceIdentity => [
+    roomId,
+    playbackMediaId,
+    playbackPlaylistId,
+    playbackTarget ?? '',
+    selectedPlaybackModeOption?.fnosFile ?? '',
+    liveStreamGenerationId,
+  ].join('\u001f');
+
+  int? get burnedSubtitle {
+    if (selectedPlaybackUrlOption?.fnosAudioGuid == null) return null;
+    return int.tryParse(
+      Uri.tryParse(url)?.queryParameters['burnSubtitle'] ?? '',
+    );
+  }
+
   String get playbackAttachmentIdentity => [
+    if (burnedSubtitle != null) burnedSubtitle,
     playbackMediaId,
     playbackPlaylistId,
     playbackTarget ?? '',
@@ -696,6 +758,7 @@ class RoomMediaEntry {
   }
 
   RoomMediaEntry selectPlayback({
+    int? burnSubtitle,
     required String modeKey,
     required int urlIndex,
     String Function(String url)? resolveUrl,
@@ -710,7 +773,12 @@ class RoomMediaEntry {
         ? urlIndex
         : mode.safeDefaultUrlIndex;
     final selectedUrl = mode.urls.isEmpty ? null : mode.urls[index];
-    final rawUrl = selectedUrl?.url ?? url;
+    var rawUrl = selectedUrl?.url ?? url;
+    if (burnSubtitle != null &&
+        selectedUrl?.fnosAudioGuid != null &&
+        mode.burnTracks.containsKey(burnSubtitle)) {
+      rawUrl += '${rawUrl.contains('?') ? '&' : '?'}burnSubtitle=$burnSubtitle';
+    }
     return copyWith(
       url: resolveUrl == null ? rawUrl : resolveUrl(rawUrl),
       headers: selectedUrl?.headers ?? headers,
@@ -867,7 +935,14 @@ class RoomMediaEntry {
     if (mode == null || urlIndex < 0 || urlIndex >= mode.urls.length) {
       return this;
     }
-    return selectPlayback(modeKey: modeKey, urlIndex: urlIndex);
+    return selectPlayback(
+      modeKey: modeKey,
+      urlIndex: urlIndex,
+      burnSubtitle:
+          subtitlePreferenceIdentity == source.subtitlePreferenceIdentity
+          ? source.burnedSubtitle
+          : null,
+    );
   }
 
   static RoomMediaEntry fromPlaybackProto(
@@ -958,6 +1033,7 @@ class RoomMediaEntry {
     client.Playback playback, {
     String Function(String url)? resolveUrl,
   }) {
+    final fnos = playback.metadata.fnos.media;
     final entries = playback.playbackInfos.entries.toList()
       ..sort((a, b) {
         if (a.key == playback.defaultMode) return -1;
@@ -976,6 +1052,9 @@ class RoomMediaEntry {
               )
             : null;
         return SyncTvPlaybackUrlOption(
+          fnosAudioGuid: metadata?.hasFnosAudioGuid() == true
+              ? metadata!.fnosAudioGuid
+              : null,
           name: media.name,
           url: resolveUrl == null ? media.url : resolveUrl(media.url),
           format: media.format,
@@ -1019,6 +1098,25 @@ class RoomMediaEntry {
       );
 
       return SyncTvPlaybackModeOption(
+        fnosFile: fnos.mediaGuid,
+        audioLabels: {
+          for (final track in fnos.audioTracks)
+            track.guid: [
+              track.title.isEmpty ? track.language : track.title,
+              track.codec.toUpperCase(),
+              if (track.channels > 0) '${track.channels} 声道',
+            ].where((s) => s.isNotEmpty).join(' · '),
+        },
+        burnTracks: {
+          if (urls.any((u) => u.fnosAudioGuid != null))
+            for (final (i, t) in fnos.subtitleTracks.indexed)
+              if (!t.external &&
+                  t.guid.isNotEmpty &&
+                  const {'sup', 'pgs', 'hdmv_pgs_subtitle'}.contains(
+                    (t.format.isEmpty ? t.codec : t.format).toLowerCase(),
+                  ))
+                i: '${t.title.isNotEmpty ? t.title : t.language} · PGS 烧录 ${i + 1}',
+        },
         key: entry.key,
         format: format,
         urls: urls,

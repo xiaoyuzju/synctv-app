@@ -30,9 +30,19 @@ const GetFnosResourceRequest$json = {
     {'1': 'exp', '3': 7, '4': 1, '5': 3, '10': 'exp'},
     {'1': 'range', '3': 8, '4': 1, '5': 9, '9': 0, '10': 'range', '17': true},
     {'1': 'head', '3': 9, '4': 1, '5': 8, '10': 'head'},
+    {
+      '1': 'burn_subtitle',
+      '3': 10,
+      '4': 1,
+      '5': 13,
+      '9': 1,
+      '10': 'burnSubtitle',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_range'},
+    {'1': '_burn_subtitle'},
   ],
 };
 
@@ -42,8 +52,9 @@ final $typed_data.Uint8List getFnosResourceRequestDescriptor = $convert.base64De
     'Npb24SJAoJbW9kZV9uYW1lGAIgASgJQge6SARyAhABUghtb2RlTmFtZRIfCgttZWRpYV9pbmRl'
     'eBgDIAEoDVIKbWVkaWFJbmRleBIZCgNzaWcYBCABKAlCB7pIBHICEAFSA3NpZxIZCgN1aWQYBS'
     'ABKAlCB7pIBHICEAFSA3VpZBIZCgNyaWQYBiABKAlCB7pIBHICEAFSA3JpZBIQCgNleHAYByAB'
-    'KANSA2V4cBIZCgVyYW5nZRgIIAEoCUgAUgVyYW5nZYgBARISCgRoZWFkGAkgASgIUgRoZWFkQg'
-    'gKBl9yYW5nZQ==');
+    'KANSA2V4cBIZCgVyYW5nZRgIIAEoCUgAUgVyYW5nZYgBARISCgRoZWFkGAkgASgIUgRoZWFkEi'
+    'gKDWJ1cm5fc3VidGl0bGUYCiABKA1IAVIMYnVyblN1YnRpdGxliAEBQggKBl9yYW5nZUIQCg5f'
+    'YnVybl9zdWJ0aXRsZQ==');
 
 @$core.Deprecated('Use fnosResourceResponseDescriptor instead')
 const FnosResourceResponse$json = {

@@ -25985,12 +25985,14 @@ class PlaybackMediaMetadata extends $pb.GeneratedMessage {
     $fixnum.Int64? bitrate,
     $core.String? codec,
     $core.int? fps,
+    $core.String? fnosAudioGuid,
   }) {
     final result = create();
     if (resolution != null) result.resolution = resolution;
     if (bitrate != null) result.bitrate = bitrate;
     if (codec != null) result.codec = codec;
     if (fps != null) result.fps = fps;
+    if (fnosAudioGuid != null) result.fnosAudioGuid = fnosAudioGuid;
     return result;
   }
 
@@ -26011,6 +26013,7 @@ class PlaybackMediaMetadata extends $pb.GeneratedMessage {
     ..aInt64(2, _omitFieldNames ? '' : 'bitrate')
     ..aOS(3, _omitFieldNames ? '' : 'codec')
     ..aI(4, _omitFieldNames ? '' : 'fps')
+    ..aOS(5, _omitFieldNames ? '' : 'fnosAudioGuid')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -26072,6 +26075,16 @@ class PlaybackMediaMetadata extends $pb.GeneratedMessage {
   $core.bool hasFps() => $_has(3);
   @$pb.TagNumber(4)
   void clearFps() => $_clearField(4);
+
+  /// Present only for selectable FNOS transcodes (empty if the video has no audio).
+  @$pb.TagNumber(5)
+  $core.String get fnosAudioGuid => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set fnosAudioGuid($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasFnosAudioGuid() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearFnosAudioGuid() => $_clearField(5);
 }
 
 /// Subtitle information

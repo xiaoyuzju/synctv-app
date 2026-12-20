@@ -325,6 +325,9 @@ class _RoomScreenBase extends State<RoomScreen> {
   late final BrowserAutoplayController _browserAutoplay;
   late final PlaybackOverlayPreferencesController _playbackOverlayPreferences;
   final _subtitleSelection = SubtitleSelectionController();
+  FnosSelectionStore? _fnosPreferences;
+  DateTime? _lastFnosRefresh;
+  bool _checkFnosStartPosition = false;
   late final bool _supportsP2pMediaLoader = supportsP2pMediaLoader();
 
   late TabController _tabController;
@@ -1050,11 +1053,14 @@ class _RoomScreenBase extends State<RoomScreen> {
   }
 
   Future<void> _joinRoom() async {
-    _connectRealtime();
     if (_sessionGateway.sessionIdentity is AccountSessionIdentity) {
-      unawaited(_fetchCurrentUser());
       unawaited(_loadBlockedUserIds());
+      await _fetchCurrentUser().timeout(
+        const Duration(seconds: 2),
+        onTimeout: () {},
+      );
     }
+    if (mounted && !_isDisposing) unawaited(_connectRealtime());
   }
 
   Future<void> _loadBlockedUserIds() async {
@@ -1211,6 +1217,12 @@ class _RoomScreenBase extends State<RoomScreen> {
         setState(() {
           _currentUser = user;
         });
+        _fnosPreferences = await _playbackModePreferences.openFnosStore?.call(
+          _sessionGateway.serverBaseUrl,
+          user.id,
+        );
+        if (!mounted || _isDisposing) return;
+        _subtitleSelection.addListener(_rememberFnosSelection);
       }
     } catch (e) {
       debugPrint('Fetch user error: $e');
@@ -2086,11 +2098,41 @@ class _RoomScreenBase extends State<RoomScreen> {
   SyncTvPlaybackStatus _mergePlaybackStatus(
     SyncTvPlaybackStatus incoming, {
     required bool incomingHasTiming,
-  }) => mergePlaybackStatusSnapshot(
-    current: _currentStatus,
-    incoming: incoming,
-    incomingHasTiming: incomingHasTiming,
-  );
+  }) {
+    final merged = mergePlaybackStatusSnapshot(
+      current: _currentStatus,
+      incoming: incoming,
+      incomingHasTiming: incomingHasTiming,
+    );
+    final entry = merged.entry;
+    final previous = _currentStatus?.entry;
+    if (entry == null ||
+        entry.url.isEmpty ||
+        (previous != null &&
+            previous.url.isNotEmpty &&
+            previous.subtitlePreferenceIdentity ==
+                entry.subtitlePreferenceIdentity)) {
+      return merged;
+    }
+    final restored = _fnosPreferences?.restore(entry);
+    if (restored == null) return merged;
+    if (restored.subtitle.isNotEmpty) {
+      _subtitleSelection.select(
+        entry.subtitlePreferenceIdentity,
+        restored.subtitle == 'off' ? null : restored.subtitle,
+      );
+    }
+    return merged.copyWith(entry: restored.entry);
+  }
+
+  void _rememberFnosSelection() {
+    final entry = _currentStatus?.entry;
+    if (entry == null || _videoError != null || _isVideoLoading) return;
+    final subtitle = _subtitleSelection.selectionFor(
+      entry.subtitlePreferenceIdentity,
+    );
+    unawaited(_fnosPreferences?.save(entry, subtitle));
+  }
 
   void _deactivateP2pSubtitle() {
     unawaited(
@@ -2217,6 +2259,17 @@ class _RoomScreenBase extends State<RoomScreen> {
 
     final isLive = status!.entry!.live;
     var targetIsPlaying = status.isPlaying;
+    // HLS may spend part of the first seek buffering. Use the normal
+    // manual-sync tolerance once the new rendition is actually playing.
+    if (_checkFnosStartPosition &&
+        targetIsPlaying &&
+        !isLive &&
+        controller.value.isPlaying &&
+        !controller.value.isBuffering) {
+      _checkFnosStartPosition = false;
+      unawaited(_performSync(status, forceSeek: true));
+      return;
+    }
     var positionRequiresCorrection = false;
     if (!isLive) {
       final target = _playbackSyncTarget(status, controller);
@@ -3010,7 +3063,14 @@ class _RoomScreenBase extends State<RoomScreen> {
         await _performSync(latestStatus, forceSeek: true);
       }
     } else {
-      unawaited(_performSync(status, forceSeek: forceSeek || sourceChanged));
+      final paused =
+          previousStatus?.isPlaying == true &&
+          !status.isPlaying &&
+          !_playbackModeConfig.freeModeEnabled &&
+          nextEntry?.selectedPlaybackModeOption?.hasFnosTranscodes == true;
+      unawaited(
+        _performSync(status, forceSeek: forceSeek || sourceChanged || paused),
+      );
     }
 
     _updateDanmakuResources(
@@ -3291,6 +3351,9 @@ class _RoomScreenBase extends State<RoomScreen> {
       _videoPlayerSourceKey = sourceKey;
       _videoPlayerSourceExpireAt = sourceExpireAt;
       _videoPlaybackHasProgress = false;
+      _checkFnosStartPosition =
+          !_playbackModeConfig.freeModeEnabled &&
+          status?.entry?.selectedPlaybackUrlOption?.fnosAudioGuid != null;
       _videoPlayerController!.addListener(_videoListener);
       _observeAdaptiveVideoTracks(newController);
       _observeAdaptiveAudioTracks(newController);
@@ -3304,16 +3367,27 @@ class _RoomScreenBase extends State<RoomScreen> {
     } catch (e) {
       _disposeControllerEventually(newController);
       if (mounted && isLatest()) {
-        debugPrint(
-          'Video initialization failed '
-          '(source: $url, playback: $playbackUrl, '
-          'format: ${status?.entry?.selectedPlaybackUrlOption?.format ?? status?.entry?.type ?? ''}): $e',
-        );
+        debugPrint('Video initialization failed (${e.runtimeType})');
         final message = playbackLoadErrorMessage(context.l10n, e);
         setState(() {
           _isVideoLoading = false;
           _videoError = message;
         });
+        // A room can outlive the server's cached playback version. Ask for
+        // fresh signed resources once, retaining the local route on merge.
+        final now = SyncedClock.now();
+        if (status?.entry?.selectedPlaybackModeOption?.hasFnosTranscodes ==
+                true &&
+            (_lastFnosRefresh == null ||
+                now.difference(_lastFnosRefresh!) >
+                    const Duration(seconds: 30))) {
+          _lastFnosRefresh = now;
+          for (final observation
+              in _realtimeProtocol.encodeInitialObservations()) {
+            _realtimeEngine?.send(observation);
+          }
+          return;
+        }
         AppNotifications.showError(context, message);
       }
     } finally {
@@ -3340,15 +3414,43 @@ class _RoomScreenBase extends State<RoomScreen> {
     return null;
   }
 
+  int _routeRequest = 0;
+
+  void _changeBurn(int? burn, String? text) {
+    final entry = _currentStatus?.entry;
+    final mode = entry?.selectedPlaybackModeOption;
+    if (entry == null || mode == null) return;
+    var index = entry.selectedPlaybackUrlIndex;
+    if (mode.urls[index].fnosAudioGuid == null) {
+      index = mode.urls.indexWhere((url) => url.fnosAudioGuid != null);
+      if (index < 0) return;
+      AppNotifications.showInfo(context, '图片字幕需要转码，正在切换至飞牛 H.264');
+    }
+    unawaited(
+      _selectPlaybackOption(
+        mode,
+        index,
+        changeSubtitle: true,
+        burn: burn,
+        text: text,
+      ),
+    );
+  }
+
   Future<void> _selectPlaybackOption(
     SyncTvPlaybackModeOption mode,
-    int urlIndex,
-  ) async {
+    int urlIndex, {
+    bool changeSubtitle = false,
+    int? burn,
+    String? text,
+  }) async {
+    final request = ++_routeRequest;
     final status = _currentStatus;
     final entry = status?.entry;
     if (status == null || entry == null) return;
     final wasPlaying = _videoPlayerController?.value.isPlaying ?? false;
     final selected = entry.selectPlayback(
+      burnSubtitle: changeSubtitle ? burn : entry.burnedSubtitle,
       modeKey: mode.key,
       urlIndex: urlIndex,
       resolveUrl: _resourceUrlResolver.resolve,
@@ -3358,18 +3460,53 @@ class _RoomScreenBase extends State<RoomScreen> {
         : _videoPlayerController == null
         ? status.derivedCurrentTime(now: SyncedClock.now())
         : _videoPlayerController!.value.position.inMilliseconds / 1000.0;
-    final selectedStatus = SyncTvPlaybackStatus(
-      entry: selected,
-      isPlaying: wasPlaying || status.isPlaying,
-      currentTime: position,
-      playbackRate: status.playbackRate,
-      generatedAtMillis: SyncedClock.nowMillis(),
-      version: status.version,
-      playingMediaId: status.playingMediaId,
-      playingPlaylistId: status.playingPlaylistId,
-      targetHash: status.targetHash,
+    final selectedStatus =
+        mode.hasFnosTranscodes && !_playbackModeConfig.freeModeEnabled
+        ? status.copyWith(entry: selected)
+        : SyncTvPlaybackStatus(
+            entry: selected,
+            isPlaying: wasPlaying || status.isPlaying,
+            currentTime: position,
+            playbackRate: status.playbackRate,
+            generatedAtMillis: SyncedClock.nowMillis(),
+            version: status.version,
+            playingMediaId: status.playingMediaId,
+            playingPlaylistId: status.playingPlaylistId,
+            targetHash: status.targetHash,
+          );
+    final changedBurn = selected.burnedSubtitle != entry.burnedSubtitle;
+    final lastRefresh = _lastFnosRefresh;
+    await _applyPlaybackStatus(
+      selectedStatus,
+      forceReloadVideo:
+          changedBurn || (mode.hasFnosTranscodes && selected.url != entry.url),
     );
-    await _applyPlaybackStatus(selectedStatus);
+    if (!mounted ||
+        request != _routeRequest ||
+        _currentStatus?.entry?.url != selected.url) {
+      return;
+    }
+    if (_videoError != null && mode.hasFnosTranscodes) {
+      // Do not overwrite the desired route while the new signed URL is in flight.
+      if (lastRefresh != _lastFnosRefresh) {
+        if (changedBurn || changeSubtitle) {
+          _subtitleSelection.select(selected.subtitlePreferenceIdentity, text);
+        }
+        await _fnosPreferences?.save(
+          selected,
+          _subtitleSelection.selectionFor(selected.subtitlePreferenceIdentity),
+        );
+        return;
+      }
+      await _applyPlaybackStatus(status, forceReloadVideo: true);
+      if (mounted) AppNotifications.showError(context, '飞牛换流失败，已请求恢复原线路');
+      return;
+    }
+    if (changedBurn || changeSubtitle) {
+      _subtitleSelection.select(selected.subtitlePreferenceIdentity, text);
+    } else if (mode.hasFnosTranscodes) {
+      _rememberFnosSelection();
+    }
     if (mounted) {
       AppNotifications.showInfo(
         context,
@@ -3427,13 +3564,76 @@ class _RoomScreenBase extends State<RoomScreen> {
     }
   }
 
+  List<PlayerExtraControl> _fnosControls(
+    RoomMediaEntry entry,
+    SyncTvPlaybackModeOption mode,
+  ) {
+    final selected = entry.selectedPlaybackUrlIndex;
+    final audio = mode.audioIndices(selected);
+    PlayerExtraControl menu(
+      String label,
+      IconData icon,
+      Map<int, String> items,
+    ) {
+      return PlayerExtraControl(
+        label: label,
+        icon: icon,
+        control: PopupMenuButton<int>(
+          tooltip: label,
+          icon: Icon(icon, color: Colors.white),
+          initialValue: selected,
+          itemBuilder: (context) => [
+            for (final item in items.entries)
+              CheckedPopupMenuItem<int>(
+                checked: item.key == selected,
+                value: item.key,
+                // The player toolbar can be rebuilt while the popup is open.
+                // Handle the item tap directly, only for the original movie.
+                onTap: () {
+                  if (!mounted || item.key == selected) return;
+                  final current = _currentStatus?.entry;
+                  final active = current?.selectedPlaybackModeOption;
+                  if (current?.subtitlePreferenceIdentity !=
+                          entry.subtitlePreferenceIdentity ||
+                      active == null ||
+                      active.key != mode.key ||
+                      item.key >= active.urls.length) {
+                    return;
+                  }
+                  unawaited(_selectPlaybackOption(active, item.key));
+                },
+                child: Text(item.value),
+              ),
+          ],
+        ),
+      );
+    }
+
+    return [
+      menu('画质', Icons.high_quality_rounded, {
+        for (final i in mode.qualityIndices(selected))
+          i: mode.urls[i].qualityLabel,
+      }),
+      if (audio.length > 1)
+        menu('音轨', Icons.audiotrack_rounded, {
+          for (final item in audio.entries)
+            item.value:
+                mode.audioLabels[item.key] ?? mode.urls[item.value].name,
+        }),
+    ];
+  }
+
   List<PlayerExtraControl> _buildPlaybackOptionControls({
     bool compact = false,
   }) {
     final entry = _currentStatus?.entry;
     if (entry == null) return const [];
     return [
-      if (entry.hasPlaybackChoices)
+      if (entry.selectedPlaybackModeOption?.hasFnosTranscodes == true)
+        ..._fnosControls(entry, entry.selectedPlaybackModeOption!),
+      if (entry.hasPlaybackChoices &&
+          (entry.selectedPlaybackModeOption?.hasFnosTranscodes != true ||
+              entry.playbackModes.length > 1))
         PlayerExtraControl(
           label: context.l10n.playbackRoute,
           icon: Icons.route_rounded,
@@ -3864,6 +4064,14 @@ class _RoomScreenBase extends State<RoomScreen> {
                         !_fullScreenRouteOpen
                     ? CustomVideoPlayer(
                         subtitleSelection: _subtitleSelection,
+                        burnTracks:
+                            _currentStatus
+                                ?.entry
+                                ?.selectedPlaybackModeOption
+                                ?.burnTracks ??
+                            const {},
+                        burnedSubtitle: _currentStatus?.entry?.burnedSubtitle,
+                        onBurnChange: _changeBurn,
                         volumePreferences: _playerVolumePreferences,
                         browserAutoplay: _browserAutoplay,
                         overlayPreferences: _playbackOverlayPreferences,
@@ -3881,7 +4089,7 @@ class _RoomScreenBase extends State<RoomScreen> {
                         danmakuController: _danmakuController,
                         subtitles: _currentStatus?.entry?.subtitles,
                         playbackResourceIdentity:
-                            _currentStatus?.entry?.playbackAttachmentIdentity ??
+                            _currentStatus?.entry?.subtitlePreferenceIdentity ??
                             '',
                         resolveSubtitleResource:
                             _resolveSubtitlePlaybackResource,
@@ -4419,6 +4627,14 @@ class _RoomScreenBase extends State<RoomScreen> {
             return CustomVideoPlayer(
               key: ValueKey(controller),
               subtitleSelection: _subtitleSelection,
+              burnTracks:
+                  _currentStatus
+                      ?.entry
+                      ?.selectedPlaybackModeOption
+                      ?.burnTracks ??
+                  const {},
+              burnedSubtitle: _currentStatus?.entry?.burnedSubtitle,
+              onBurnChange: _changeBurn,
               volumePreferences: _playerVolumePreferences,
               browserAutoplay: _browserAutoplay,
               overlayPreferences: _playbackOverlayPreferences,
@@ -4432,7 +4648,7 @@ class _RoomScreenBase extends State<RoomScreen> {
               danmakuController: _danmakuController,
               subtitles: _currentStatus?.entry?.subtitles,
               playbackResourceIdentity:
-                  _currentStatus?.entry?.playbackAttachmentIdentity ?? '',
+                  _currentStatus?.entry?.subtitlePreferenceIdentity ?? '',
               resolveSubtitleResource: _resolveSubtitlePlaybackResource,
               onSubtitleP2pDeactivated: _deactivateP2pSubtitle,
               isLive: _currentStatus?.entry?.live == true,

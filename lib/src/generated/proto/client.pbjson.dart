@@ -1226,12 +1226,12 @@ const ListBlockedUsersRequest$json = {
 /// Descriptor for `ListBlockedUsersRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List listBlockedUsersRequestDescriptor = $convert.base64Decode(
     'ChdMaXN0QmxvY2tlZFVzZXJzUmVxdWVzdBISCgRwYWdlGAEgASgFUgRwYWdlEhsKCXBhZ2Vfc2'
-    'l6ZRgCIAEoBVIIcGFnZVNpemUSHwoGc2VhcmNoGAMgASgJQge6SARyAhhkUgZzZWFyY2g6jQK6'
-    'SIkCGmcKF2xpc3RfYmxvY2tlZF91c2Vycy5wYWdlEipwYWdlIG11c3QgYmUgMCAodXNlIGRlZm'
-    'F1bHQpIG9yIGF0IGxlYXN0IDEaIHRoaXMucGFnZSA9PSAwIHx8IHRoaXMucGFnZSA+PSAxGp0B'
-    'ChxsaXN0X2Jsb2NrZWRfdXNlcnMucGFnZV9zaXplEjZwYWdlX3NpemUgbXVzdCBiZSAwICh1c2'
-    'UgZGVmYXVsdCkgb3IgYmV0d2VlbiAxIGFuZCAxMDAaRXRoaXMucGFnZV9zaXplID09IDAgfHwg'
-    'KHRoaXMucGFnZV9zaXplID49IDEgJiYgdGhpcy5wYWdlX3NpemUgPD0gMTAwKQ==');
+    'l6ZRgCIAEoBVIIcGFnZVNpemUSHwoGc2VhcmNoGAMgASgJQge6SARyAhhkUgZzZWFyY2g6kAK6'
+    'SGkaZwoXbGlzdF9ibG9ja2VkX3VzZXJzLnBhZ2USKnBhZ2UgbXVzdCBiZSAwICh1c2UgZGVmYX'
+    'VsdCkgb3IgYXQgbGVhc3QgMRogdGhpcy5wYWdlID09IDAgfHwgdGhpcy5wYWdlID49IDG6SKAB'
+    'Gp0BChxsaXN0X2Jsb2NrZWRfdXNlcnMucGFnZV9zaXplEjZwYWdlX3NpemUgbXVzdCBiZSAwIC'
+    'h1c2UgZGVmYXVsdCkgb3IgYmV0d2VlbiAxIGFuZCAxMDAaRXRoaXMucGFnZV9zaXplID09IDAg'
+    'fHwgKHRoaXMucGFnZV9zaXplID49IDEgJiYgdGhpcy5wYWdlX3NpemUgPD0gMTAwKQ==');
 
 @$core.Deprecated('Use listBlockedUsersResponseDescriptor instead')
 const ListBlockedUsersResponse$json = {
@@ -3700,8 +3700,8 @@ const StartPasskeyRegistrationRequest$json = {
 final $typed_data.Uint8List startPasskeyRegistrationRequestDescriptor =
     $convert.base64Decode(
         'Ch9TdGFydFBhc3NrZXlSZWdpc3RyYXRpb25SZXF1ZXN0EjgKCHVzZXJuYW1lGAEgASgJQhy6SB'
-        'lyFxADGDIyEV5bXHB7TH1ccHtOfV8tXSskUgh1c2VybmFtZRIjCgVlbWFpbBgCIAEoCUINukgK'
-        'cgUY/gFgAdgBAVIFZW1haWwSGwoEbmFtZRgDIAEoCUIHukgEcgIYZFIEbmFtZQ==');
+        'lyFxADGDIyEV5bXHB7TH1ccHtOfV8tXSskUgh1c2VybmFtZRImCgVlbWFpbBgCIAEoCUIQukgD'
+        '2AEBukgHcgUY/gFgAVIFZW1haWwSGwoEbmFtZRgDIAEoCUIHukgEcgIYZFIEbmFtZQ==');
 
 @$core.Deprecated('Use finishPasskeyRegistrationRequestDescriptor instead')
 const FinishPasskeyRegistrationRequest$json = {
@@ -4817,18 +4817,18 @@ const CreateRoomRequest$json = {
 
 /// Descriptor for `CreateRoomRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List createRoomRequestDescriptor = $convert.base64Decode(
-    'ChFDcmVhdGVSb29tUmVxdWVzdBKXAQoEbmFtZRgBIAEoCUKCAbpIf3IEEAEYZLoBdgoiY3JlYX'
-    'RlX3Jvb20ubmFtZS5ub19hbmdsZV9icmFja2V0cxIkbmFtZSBtdXN0IG5vdCBjb250YWluIEhU'
-    'TUwtbGlrZSB0YWdzGiohdGhpcy5jb250YWlucygnPCcpICYmICF0aGlzLmNvbnRhaW5zKCc+Jy'
-    'lSBG5hbWUSNwoIc2V0dGluZ3MYAiABKAsyGy5zeW5jdHYuY2xpZW50LlJvb21TZXR0aW5nc1II'
-    'c2V0dGluZ3MStAEKC2Rlc2NyaXB0aW9uGAMgASgJQpEBukiNAXIDGPQDugGEAQopY3JlYXRlX3'
-    'Jvb20uZGVzY3JpcHRpb24ubm9fYW5nbGVfYnJhY2tldHMSK2Rlc2NyaXB0aW9uIG11c3Qgbm90'
-    'IGNvbnRhaW4gSFRNTC1saWtlIHRhZ3MaKiF0aGlzLmNvbnRhaW5zKCc8JykgJiYgIXRoaXMuY2'
-    '9udGFpbnMoJz4nKVILZGVzY3JpcHRpb24SJAoIcGFzc3dvcmQYBCABKAlCCLpIBXIDGIABUghw'
-    'YXNzd29yZBJDCgtjYXRlZ29yeV9pZBgFIAEoCUIiukgfch0YQDIZXiR8XnJvb21jYXRfW0EtWm'
-    'EtejAtOV0rJFIKY2F0ZWdvcnlJZBJFCglsYWJlbF9pZHMYBiADKAlCKLpIJZIBIhAKIh5yHBAB'
-    'GEAyFl5yb29tbGJsX1tBLVphLXowLTldKyRSCGxhYmVsSWRzEiAKCWlzX3B1YmxpYxgHIAEoCE'
-    'gAUghpc1B1YmxpY4gBAUIMCgpfaXNfcHVibGlj');
+    'ChFDcmVhdGVSb29tUmVxdWVzdBKaAQoEbmFtZRgBIAEoCUKFAbpIBnIEEAEYZLpIeboBdgoiY3'
+    'JlYXRlX3Jvb20ubmFtZS5ub19hbmdsZV9icmFja2V0cxIkbmFtZSBtdXN0IG5vdCBjb250YWlu'
+    'IEhUTUwtbGlrZSB0YWdzGiohdGhpcy5jb250YWlucygnPCcpICYmICF0aGlzLmNvbnRhaW5zKC'
+    'c+JylSBG5hbWUSNwoIc2V0dGluZ3MYAiABKAsyGy5zeW5jdHYuY2xpZW50LlJvb21TZXR0aW5n'
+    'c1IIc2V0dGluZ3MStwEKC2Rlc2NyaXB0aW9uGAMgASgJQpQBukgFcgMY9AO6SIgBugGEAQopY3'
+    'JlYXRlX3Jvb20uZGVzY3JpcHRpb24ubm9fYW5nbGVfYnJhY2tldHMSK2Rlc2NyaXB0aW9uIG11'
+    'c3Qgbm90IGNvbnRhaW4gSFRNTC1saWtlIHRhZ3MaKiF0aGlzLmNvbnRhaW5zKCc8JykgJiYgIX'
+    'RoaXMuY29udGFpbnMoJz4nKVILZGVzY3JpcHRpb24SJAoIcGFzc3dvcmQYBCABKAlCCLpIBXID'
+    'GIABUghwYXNzd29yZBJDCgtjYXRlZ29yeV9pZBgFIAEoCUIiukgfch0YQDIZXiR8XnJvb21jYX'
+    'RfW0EtWmEtejAtOV0rJFIKY2F0ZWdvcnlJZBJLCglsYWJlbF9pZHMYBiADKAlCLrpIBZIBAhAK'
+    'ukgjkgEgIh5yHBABGEAyFl5yb29tbGJsX1tBLVphLXowLTldKyRSCGxhYmVsSWRzEiAKCWlzX3'
+    'B1YmxpYxgHIAEoCEgAUghpc1B1YmxpY4gBAUIMCgpfaXNfcHVibGlj');
 
 @$core.Deprecated('Use getRoomRequestDescriptor instead')
 const GetRoomRequest$json = {
@@ -4976,13 +4976,13 @@ final $typed_data.Uint8List discoverRoomsRequestDescriptor = $convert.base64Deco
     'ChREaXNjb3ZlclJvb21zUmVxdWVzdBISCgRwYWdlGAEgASgFUgRwYWdlEhsKCXBhZ2Vfc2l6ZR'
     'gCIAEoBVIIcGFnZVNpemUSHwoGc2VhcmNoGAMgASgJQge6SARyAhhkUgZzZWFyY2gSQwoLY2F0'
     'ZWdvcnlfaWQYBCABKAlCIrpIH3IdGEAyGV4kfF5yb29tY2F0X1tBLVphLXowLTldKyRSCmNhdG'
-    'Vnb3J5SWQSRQoJbGFiZWxfaWRzGAUgAygJQii6SCWSASIQCiIechwQARhAMhZecm9vbWxibF9b'
-    'QS1aYS16MC05XSskUghsYWJlbElkczqFArpIgQIaYwoTZGlzY292ZXJfcm9vbXMucGFnZRIqcG'
-    'FnZSBtdXN0IGJlIDAgKHVzZSBkZWZhdWx0KSBvciBhdCBsZWFzdCAxGiB0aGlzLnBhZ2UgPT0g'
-    'MCB8fCB0aGlzLnBhZ2UgPj0gMRqZAQoYZGlzY292ZXJfcm9vbXMucGFnZV9zaXplEjZwYWdlX3'
-    'NpemUgbXVzdCBiZSAwICh1c2UgZGVmYXVsdCkgb3IgYmV0d2VlbiAxIGFuZCAxMDAaRXRoaXMu'
-    'cGFnZV9zaXplID09IDAgfHwgKHRoaXMucGFnZV9zaXplID49IDEgJiYgdGhpcy5wYWdlX3Npem'
-    'UgPD0gMTAwKQ==');
+    'Vnb3J5SWQSSwoJbGFiZWxfaWRzGAUgAygJQi66SAWSAQIQCrpII5IBICIechwQARhAMhZecm9v'
+    'bWxibF9bQS1aYS16MC05XSskUghsYWJlbElkczqIArpIZRpjChNkaXNjb3Zlcl9yb29tcy5wYW'
+    'dlEipwYWdlIG11c3QgYmUgMCAodXNlIGRlZmF1bHQpIG9yIGF0IGxlYXN0IDEaIHRoaXMucGFn'
+    'ZSA9PSAwIHx8IHRoaXMucGFnZSA+PSAxukicARqZAQoYZGlzY292ZXJfcm9vbXMucGFnZV9zaX'
+    'plEjZwYWdlX3NpemUgbXVzdCBiZSAwICh1c2UgZGVmYXVsdCkgb3IgYmV0d2VlbiAxIGFuZCAx'
+    'MDAaRXRoaXMucGFnZV9zaXplID09IDAgfHwgKHRoaXMucGFnZV9zaXplID49IDEgJiYgdGhpcy'
+    '5wYWdlX3NpemUgPD0gMTAwKQ==');
 
 @$core.Deprecated('Use discoverRoomsResponseDescriptor instead')
 const DiscoverRoomsResponse$json = {
@@ -5623,12 +5623,12 @@ final $typed_data.Uint8List getRoomMembersRequestDescriptor = $convert.base64Dec
     'bGUYBCABKA4yHS5zeW5jdHYuY29tbW9uLlJvb21NZW1iZXJSb2xlQgi6SAWCAQIQAUgAUgRyb2'
     'xliAEBEkYKB3NvcnRfYnkYBiABKA4yIy5zeW5jdHYuY2xpZW50LlJvb21NZW1iZXJMaXN0U29y'
     'dEJ5Qgi6SAWCAQIQAVIGc29ydEJ5Ek0KDnNvcnRfZGlyZWN0aW9uGAcgASgOMhwuc3luY3R2Lm'
-    'NsaWVudC5Tb3J0RGlyZWN0aW9uQgi6SAWCAQIQAVINc29ydERpcmVjdGlvbjqJArpIhQIaZQoV'
-    'Z2V0X3Jvb21fbWVtYmVycy5wYWdlEipwYWdlIG11c3QgYmUgMCAodXNlIGRlZmF1bHQpIG9yIG'
-    'F0IGxlYXN0IDEaIHRoaXMucGFnZSA9PSAwIHx8IHRoaXMucGFnZSA+PSAxGpsBChpnZXRfcm9v'
-    'bV9tZW1iZXJzLnBhZ2Vfc2l6ZRI2cGFnZV9zaXplIG11c3QgYmUgMCAodXNlIGRlZmF1bHQpIG'
-    '9yIGJldHdlZW4gMSBhbmQgMTAwGkV0aGlzLnBhZ2Vfc2l6ZSA9PSAwIHx8ICh0aGlzLnBhZ2Vf'
-    'c2l6ZSA+PSAxICYmIHRoaXMucGFnZV9zaXplIDw9IDEwMClCBwoFX3JvbGU=');
+    'NsaWVudC5Tb3J0RGlyZWN0aW9uQgi6SAWCAQIQAVINc29ydERpcmVjdGlvbjqMArpIZxplChVn'
+    'ZXRfcm9vbV9tZW1iZXJzLnBhZ2USKnBhZ2UgbXVzdCBiZSAwICh1c2UgZGVmYXVsdCkgb3IgYX'
+    'QgbGVhc3QgMRogdGhpcy5wYWdlID09IDAgfHwgdGhpcy5wYWdlID49IDG6SJ4BGpsBChpnZXRf'
+    'cm9vbV9tZW1iZXJzLnBhZ2Vfc2l6ZRI2cGFnZV9zaXplIG11c3QgYmUgMCAodXNlIGRlZmF1bH'
+    'QpIG9yIGJldHdlZW4gMSBhbmQgMTAwGkV0aGlzLnBhZ2Vfc2l6ZSA9PSAwIHx8ICh0aGlzLnBh'
+    'Z2Vfc2l6ZSA+PSAxICYmIHRoaXMucGFnZV9zaXplIDw9IDEwMClCBwoFX3JvbGU=');
 
 @$core.Deprecated('Use getRoomMembersResponseDescriptor instead')
 const GetRoomMembersResponse$json = {
@@ -5697,12 +5697,12 @@ final $typed_data.Uint8List listRoomStreamsRequestDescriptor = $convert.base64De
     'plGAIgASgFUghwYWdlU2l6ZRIfCgZzZWFyY2gYAyABKAlCB7pIBHICGGRSBnNlYXJjaBJGCgdz'
     'b3J0X2J5GAQgASgOMiMuc3luY3R2LmNsaWVudC5Sb29tU3RyZWFtTGlzdFNvcnRCeUIIukgFgg'
     'ECEAFSBnNvcnRCeRJNCg5zb3J0X2RpcmVjdGlvbhgFIAEoDjIcLnN5bmN0di5jbGllbnQuU29y'
-    'dERpcmVjdGlvbkIIukgFggECEAFSDXNvcnREaXJlY3Rpb246iwK6SIcCGmYKFmxpc3Rfcm9vbV'
-    '9zdHJlYW1zLnBhZ2USKnBhZ2UgbXVzdCBiZSAwICh1c2UgZGVmYXVsdCkgb3IgYXQgbGVhc3Qg'
-    'MRogdGhpcy5wYWdlID09IDAgfHwgdGhpcy5wYWdlID49IDEanAEKG2xpc3Rfcm9vbV9zdHJlYW'
-    '1zLnBhZ2Vfc2l6ZRI2cGFnZV9zaXplIG11c3QgYmUgMCAodXNlIGRlZmF1bHQpIG9yIGJldHdl'
-    'ZW4gMSBhbmQgMTAwGkV0aGlzLnBhZ2Vfc2l6ZSA9PSAwIHx8ICh0aGlzLnBhZ2Vfc2l6ZSA+PS'
-    'AxICYmIHRoaXMucGFnZV9zaXplIDw9IDEwMCk=');
+    'dERpcmVjdGlvbkIIukgFggECEAFSDXNvcnREaXJlY3Rpb246jgK6SGgaZgoWbGlzdF9yb29tX3'
+    'N0cmVhbXMucGFnZRIqcGFnZSBtdXN0IGJlIDAgKHVzZSBkZWZhdWx0KSBvciBhdCBsZWFzdCAx'
+    'GiB0aGlzLnBhZ2UgPT0gMCB8fCB0aGlzLnBhZ2UgPj0gMbpInwEanAEKG2xpc3Rfcm9vbV9zdH'
+    'JlYW1zLnBhZ2Vfc2l6ZRI2cGFnZV9zaXplIG11c3QgYmUgMCAodXNlIGRlZmF1bHQpIG9yIGJl'
+    'dHdlZW4gMSBhbmQgMTAwGkV0aGlzLnBhZ2Vfc2l6ZSA9PSAwIHx8ICh0aGlzLnBhZ2Vfc2l6ZS'
+    'A+PSAxICYmIHRoaXMucGFnZV9zaXplIDw9IDEwMCk=');
 
 @$core.Deprecated('Use streamEntryDescriptor instead')
 const StreamEntry$json = {
@@ -6003,12 +6003,12 @@ final $typed_data.Uint8List listRoomJoinReviewsRequestDescriptor = $convert.base
     'ChpMaXN0Um9vbUpvaW5SZXZpZXdzUmVxdWVzdBISCgRwYWdlGAEgASgFUgRwYWdlEhsKCXBhZ2'
     'Vfc2l6ZRgCIAEoBVIIcGFnZVNpemUSPQoGc3RhdHVzGAMgASgOMhsuc3luY3R2LmNvbW1vbi5S'
     'ZXZpZXdTdGF0dXNCCLpIBYIBAhABUgZzdGF0dXMSNwoHdXNlcl9pZBgEIAEoCUIeukgbchkYQD'
-    'IVXiR8XnVzcl9bQS1aYS16MC05XSskUgZ1c2VySWQ6owK6SJ8CGnIKImNsaWVudC5saXN0X3Jv'
-    'b21fam9pbl9yZXZpZXdzLnBhZ2USKnBhZ2UgbXVzdCBiZSAwICh1c2UgZGVmYXVsdCkgb3IgYX'
-    'QgbGVhc3QgMRogdGhpcy5wYWdlID09IDAgfHwgdGhpcy5wYWdlID49IDEaqAEKJ2NsaWVudC5s'
-    'aXN0X3Jvb21fam9pbl9yZXZpZXdzLnBhZ2Vfc2l6ZRI2cGFnZV9zaXplIG11c3QgYmUgMCAodX'
-    'NlIGRlZmF1bHQpIG9yIGJldHdlZW4gMSBhbmQgMTAwGkV0aGlzLnBhZ2Vfc2l6ZSA9PSAwIHx8'
-    'ICh0aGlzLnBhZ2Vfc2l6ZSA+PSAxICYmIHRoaXMucGFnZV9zaXplIDw9IDEwMCk=');
+    'IVXiR8XnVzcl9bQS1aYS16MC05XSskUgZ1c2VySWQ6pgK6SHQacgoiY2xpZW50Lmxpc3Rfcm9v'
+    'bV9qb2luX3Jldmlld3MucGFnZRIqcGFnZSBtdXN0IGJlIDAgKHVzZSBkZWZhdWx0KSBvciBhdC'
+    'BsZWFzdCAxGiB0aGlzLnBhZ2UgPT0gMCB8fCB0aGlzLnBhZ2UgPj0gMbpIqwEaqAEKJ2NsaWVu'
+    'dC5saXN0X3Jvb21fam9pbl9yZXZpZXdzLnBhZ2Vfc2l6ZRI2cGFnZV9zaXplIG11c3QgYmUgMC'
+    'AodXNlIGRlZmF1bHQpIG9yIGJldHdlZW4gMSBhbmQgMTAwGkV0aGlzLnBhZ2Vfc2l6ZSA9PSAw'
+    'IHx8ICh0aGlzLnBhZ2Vfc2l6ZSA+PSAxICYmIHRoaXMucGFnZV9zaXplIDw9IDEwMCk=');
 
 @$core.Deprecated('Use listRoomJoinReviewsResponseDescriptor instead')
 const ListRoomJoinReviewsResponse$json = {
@@ -6264,21 +6264,21 @@ final $typed_data.Uint8List createPlaylistRequestDescriptor = $convert.base64Dec
     'oJcGFyZW50X2lkGAIgASgJUghwYXJlbnRJZBJXCg9zb3VyY2VfcHJvdmlkZXIYAyABKA4yJC5z'
     'eW5jdHYuc291cmNlX2NvbmZpZy5Tb3VyY2VQcm92aWRlckIIukgFggECEAFSDnNvdXJjZVByb3'
     'ZpZGVyEk8KDXNvdXJjZV9jb25maWcYBCABKAsyKi5zeW5jdHYuc291cmNlX2NvbmZpZy5QbGF5'
-    'bGlzdFNvdXJjZUNvbmZpZ1IMc291cmNlQ29uZmlnElIKFnByb3ZpZGVyX2luc3RhbmNlX25hbW'
-    'UYBSABKAlCHLpIGXIUGEAyEF5bQS1aYS16MC05Xy1dKyTYAQFSFHByb3ZpZGVySW5zdGFuY2VO'
-    'YW1lEioKC2Rlc2NyaXB0aW9uGAYgASgJQgi6SAVyAxiIJ1ILZGVzY3JpcHRpb24SXwoSYnJvd3'
-    'NlX2FjY2Vzc19tb2RlGAcgASgOMicuc3luY3R2LmNsaWVudC5QbGF5bGlzdEJyb3dzZUFjY2Vz'
-    'c01vZGVCCLpIBYIBAhABUhBicm93c2VBY2Nlc3NNb2RlOqQEukigBBqLAQogcGxheWxpc3QuZH'
-    'luYW1pYy5yZXF1aXJlc19maWVsZHMSMWR5bmFtaWMgcGxheWxpc3RzIHJlcXVpcmUgbm9uLWVt'
-    'cHR5IHNvdXJjZV9jb25maWcaNHRoaXMuc291cmNlX3Byb3ZpZGVyID09IDAgfHwgaGFzKHRoaX'
-    'Muc291cmNlX2NvbmZpZyka1wEKJnBsYXlsaXN0LnN0YXRpYy5yZWplY3RzX2R5bmFtaWNfZmll'
-    'bGRzEk9zb3VyY2VfcHJvdmlkZXIgaXMgcmVxdWlyZWQgd2hlbiBzb3VyY2VfY29uZmlnIG9yIH'
-    'Byb3ZpZGVyX2luc3RhbmNlX25hbWUgaXMgc2V0Glx0aGlzLnNvdXJjZV9wcm92aWRlciAhPSAw'
-    'IHx8ICghaGFzKHRoaXMuc291cmNlX2NvbmZpZykgJiYgdGhpcy5wcm92aWRlcl9pbnN0YW5jZV'
-    '9uYW1lID09ICcnKRq1AQoZcGxheWxpc3QucGFyZW50X2lkLmZvcm1hdBIzcGFyZW50X2lkIG11'
-    'c3QgYmUgYSBwdWJsaWMgaWRlbnRpZmllciB3aGVuIHByb3ZpZGVkGmN0aGlzLnBhcmVudF9pZC'
-    'A9PSAnJyB8fCAoc2l6ZSh0aGlzLnBhcmVudF9pZCkgPD0gNjQgJiYgdGhpcy5wYXJlbnRfaWQu'
-    'bWF0Y2hlcygnXnBsX1tBLVphLXowLTldKyQnKSk=');
+    'bGlzdFNvdXJjZUNvbmZpZ1IMc291cmNlQ29uZmlnElUKFnByb3ZpZGVyX2luc3RhbmNlX25hbW'
+    'UYBSABKAlCH7pIA9gBAbpIFnIUGEAyEF5bQS1aYS16MC05Xy1dKyRSFHByb3ZpZGVySW5zdGFu'
+    'Y2VOYW1lEioKC2Rlc2NyaXB0aW9uGAYgASgJQgi6SAVyAxiIJ1ILZGVzY3JpcHRpb24SXwoSYn'
+    'Jvd3NlX2FjY2Vzc19tb2RlGAcgASgOMicuc3luY3R2LmNsaWVudC5QbGF5bGlzdEJyb3dzZUFj'
+    'Y2Vzc01vZGVCCLpIBYIBAhABUhBicm93c2VBY2Nlc3NNb2RlOqwEukiOARqLAQogcGxheWxpc3'
+    'QuZHluYW1pYy5yZXF1aXJlc19maWVsZHMSMWR5bmFtaWMgcGxheWxpc3RzIHJlcXVpcmUgbm9u'
+    'LWVtcHR5IHNvdXJjZV9jb25maWcaNHRoaXMuc291cmNlX3Byb3ZpZGVyID09IDAgfHwgaGFzKH'
+    'RoaXMuc291cmNlX2NvbmZpZym6SNoBGtcBCiZwbGF5bGlzdC5zdGF0aWMucmVqZWN0c19keW5h'
+    'bWljX2ZpZWxkcxJPc291cmNlX3Byb3ZpZGVyIGlzIHJlcXVpcmVkIHdoZW4gc291cmNlX2Nvbm'
+    'ZpZyBvciBwcm92aWRlcl9pbnN0YW5jZV9uYW1lIGlzIHNldBpcdGhpcy5zb3VyY2VfcHJvdmlk'
+    'ZXIgIT0gMCB8fCAoIWhhcyh0aGlzLnNvdXJjZV9jb25maWcpICYmIHRoaXMucHJvdmlkZXJfaW'
+    '5zdGFuY2VfbmFtZSA9PSAnJym6SLgBGrUBChlwbGF5bGlzdC5wYXJlbnRfaWQuZm9ybWF0EjNw'
+    'YXJlbnRfaWQgbXVzdCBiZSBhIHB1YmxpYyBpZGVudGlmaWVyIHdoZW4gcHJvdmlkZWQaY3RoaX'
+    'MucGFyZW50X2lkID09ICcnIHx8IChzaXplKHRoaXMucGFyZW50X2lkKSA8PSA2NCAmJiB0aGlz'
+    'LnBhcmVudF9pZC5tYXRjaGVzKCdecGxfW0EtWmEtejAtOV0rJCcpKQ==');
 
 @$core.Deprecated('Use updatePlaylistRequestDescriptor instead')
 const UpdatePlaylistRequest$json = {
@@ -6329,15 +6329,15 @@ const UpdatePlaylistRequest$json = {
 /// Descriptor for `UpdatePlaylistRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List updatePlaylistRequestDescriptor = $convert.base64Decode(
     'ChVVcGRhdGVQbGF5bGlzdFJlcXVlc3QSPQoLcGxheWxpc3RfaWQYASABKAlCHLpIGXIXEAEYQD'
-    'IRXnBsX1tBLVphLXowLTldKyRSCnBsYXlsaXN0SWQSHwoEbmFtZRgCIAEoCUILukgIcgMY/wHY'
-    'AQFSBG5hbWUSKgoLZGVzY3JpcHRpb24YAyABKAlCCLpIBXIDGIgnUgtkZXNjcmlwdGlvbhJUCg'
-    '1zb3VyY2VfY29uZmlnGAQgASgLMiouc3luY3R2LnNvdXJjZV9jb25maWcuUGxheWxpc3RTb3Vy'
-    'Y2VDb25maWdIAFIMc291cmNlQ29uZmlniAEBElYKFnByb3ZpZGVyX2luc3RhbmNlX25hbWUYBS'
-    'ABKAlCG7pIGHIWEAEYQDIQXltBLVphLXowLTlfLV0rJEgBUhRwcm92aWRlckluc3RhbmNlTmFt'
-    'ZYgBARJkChJicm93c2VfYWNjZXNzX21vZGUYBiABKA4yJy5zeW5jdHYuY2xpZW50LlBsYXlsaX'
-    'N0QnJvd3NlQWNjZXNzTW9kZUIIukgFggECEAFIAlIQYnJvd3NlQWNjZXNzTW9kZYgBAUIQCg5f'
-    'c291cmNlX2NvbmZpZ0IZChdfcHJvdmlkZXJfaW5zdGFuY2VfbmFtZUIVChNfYnJvd3NlX2FjY2'
-    'Vzc19tb2Rl');
+    'IRXnBsX1tBLVphLXowLTldKyRSCnBsYXlsaXN0SWQSIgoEbmFtZRgCIAEoCUIOukgD2AEBukgF'
+    'cgMY/wFSBG5hbWUSKgoLZGVzY3JpcHRpb24YAyABKAlCCLpIBXIDGIgnUgtkZXNjcmlwdGlvbh'
+    'JUCg1zb3VyY2VfY29uZmlnGAQgASgLMiouc3luY3R2LnNvdXJjZV9jb25maWcuUGxheWxpc3RT'
+    'b3VyY2VDb25maWdIAFIMc291cmNlQ29uZmlniAEBElYKFnByb3ZpZGVyX2luc3RhbmNlX25hbW'
+    'UYBSABKAlCG7pIGHIWEAEYQDIQXltBLVphLXowLTlfLV0rJEgBUhRwcm92aWRlckluc3RhbmNl'
+    'TmFtZYgBARJkChJicm93c2VfYWNjZXNzX21vZGUYBiABKA4yJy5zeW5jdHYuY2xpZW50LlBsYX'
+    'lsaXN0QnJvd3NlQWNjZXNzTW9kZUIIukgFggECEAFIAlIQYnJvd3NlQWNjZXNzTW9kZYgBAUIQ'
+    'Cg5fc291cmNlX2NvbmZpZ0IZChdfcHJvdmlkZXJfaW5zdGFuY2VfbmFtZUIVChNfYnJvd3NlX2'
+    'FjY2Vzc19tb2Rl');
 
 @$core.Deprecated('Use movePlaylistRequestDescriptor instead')
 const MovePlaylistRequest$json = {
@@ -6532,22 +6532,22 @@ final $typed_data.Uint8List listPlaylistsRequestDescriptor = $convert.base64Deco
     'BhZ2UYAiABKAVSBHBhZ2USGwoJcGFnZV9zaXplGAMgASgFUghwYWdlU2l6ZRIfCgZzZWFyY2gY'
     'BCABKAlCB7pIBHICGGRSBnNlYXJjaBJXCg9zb3VyY2VfcHJvdmlkZXIYBSABKA4yJC5zeW5jdH'
     'Yuc291cmNlX2NvbmZpZy5Tb3VyY2VQcm92aWRlckIIukgFggECEAFSDnNvdXJjZVByb3ZpZGVy'
-    'ElIKFnByb3ZpZGVyX2luc3RhbmNlX25hbWUYBiABKAlCHLpIGXIUGEAyEF5bQS1aYS16MC05Xy'
-    '1dKyTYAQFSFHByb3ZpZGVySW5zdGFuY2VOYW1lEiYKDGR5bmFtaWNfb25seRgHIAEoCEgAUgtk'
-    'eW5hbWljT25seYgBARJECgdzb3J0X2J5GAggASgOMiEuc3luY3R2LmNsaWVudC5QbGF5bGlzdE'
-    'xpc3RTb3J0QnlCCLpIBYIBAhABUgZzb3J0QnkSTQoOc29ydF9kaXJlY3Rpb24YCSABKA4yHC5z'
-    'eW5jdHYuY2xpZW50LlNvcnREaXJlY3Rpb25CCLpIBYIBAhABUg1zb3J0RGlyZWN0aW9uElcKDG'
-    'F2YWlsYWJpbGl0eRgKIAEoDjIpLnN5bmN0di5jbGllbnQuUmVzb3VyY2VBdmFpbGFiaWxpdHlG'
-    'aWx0ZXJCCLpIBYIBAhABUgxhdmFpbGFiaWxpdHk6wwO6SL8DGrsBCh9saXN0X3BsYXlsaXN0cy'
-    '5wYXJlbnRfaWQuZm9ybWF0EjNwYXJlbnRfaWQgbXVzdCBiZSBhIHB1YmxpYyBpZGVudGlmaWVy'
-    'IHdoZW4gcHJvdmlkZWQaY3RoaXMucGFyZW50X2lkID09ICcnIHx8IChzaXplKHRoaXMucGFyZW'
-    '50X2lkKSA8PSA2NCAmJiB0aGlzLnBhcmVudF9pZC5tYXRjaGVzKCdecGxfW0EtWmEtejAtOV0r'
-    'JCcpKRpjChNsaXN0X3BsYXlsaXN0cy5wYWdlEipwYWdlIG11c3QgYmUgMCAodXNlIGRlZmF1bH'
-    'QpIG9yIGF0IGxlYXN0IDEaIHRoaXMucGFnZSA9PSAwIHx8IHRoaXMucGFnZSA+PSAxGpkBChhs'
-    'aXN0X3BsYXlsaXN0cy5wYWdlX3NpemUSNnBhZ2Vfc2l6ZSBtdXN0IGJlIDAgKHVzZSBkZWZhdW'
-    'x0KSBvciBiZXR3ZWVuIDEgYW5kIDEwMBpFdGhpcy5wYWdlX3NpemUgPT0gMCB8fCAodGhpcy5w'
-    'YWdlX3NpemUgPj0gMSAmJiB0aGlzLnBhZ2Vfc2l6ZSA8PSAxMDApQg8KDV9keW5hbWljX29ubH'
-    'k=');
+    'ElUKFnByb3ZpZGVyX2luc3RhbmNlX25hbWUYBiABKAlCH7pIA9gBAbpIFnIUGEAyEF5bQS1aYS'
+    '16MC05Xy1dKyRSFHByb3ZpZGVySW5zdGFuY2VOYW1lEiYKDGR5bmFtaWNfb25seRgHIAEoCEgA'
+    'UgtkeW5hbWljT25seYgBARJECgdzb3J0X2J5GAggASgOMiEuc3luY3R2LmNsaWVudC5QbGF5bG'
+    'lzdExpc3RTb3J0QnlCCLpIBYIBAhABUgZzb3J0QnkSTQoOc29ydF9kaXJlY3Rpb24YCSABKA4y'
+    'HC5zeW5jdHYuY2xpZW50LlNvcnREaXJlY3Rpb25CCLpIBYIBAhABUg1zb3J0RGlyZWN0aW9uEl'
+    'cKDGF2YWlsYWJpbGl0eRgKIAEoDjIpLnN5bmN0di5jbGllbnQuUmVzb3VyY2VBdmFpbGFiaWxp'
+    'dHlGaWx0ZXJCCLpIBYIBAhABUgxhdmFpbGFiaWxpdHk6ygO6SL4BGrsBCh9saXN0X3BsYXlsaX'
+    'N0cy5wYXJlbnRfaWQuZm9ybWF0EjNwYXJlbnRfaWQgbXVzdCBiZSBhIHB1YmxpYyBpZGVudGlm'
+    'aWVyIHdoZW4gcHJvdmlkZWQaY3RoaXMucGFyZW50X2lkID09ICcnIHx8IChzaXplKHRoaXMucG'
+    'FyZW50X2lkKSA8PSA2NCAmJiB0aGlzLnBhcmVudF9pZC5tYXRjaGVzKCdecGxfW0EtWmEtejAt'
+    'OV0rJCcpKbpIZRpjChNsaXN0X3BsYXlsaXN0cy5wYWdlEipwYWdlIG11c3QgYmUgMCAodXNlIG'
+    'RlZmF1bHQpIG9yIGF0IGxlYXN0IDEaIHRoaXMucGFnZSA9PSAwIHx8IHRoaXMucGFnZSA+PSAx'
+    'ukicARqZAQoYbGlzdF9wbGF5bGlzdHMucGFnZV9zaXplEjZwYWdlX3NpemUgbXVzdCBiZSAwIC'
+    'h1c2UgZGVmYXVsdCkgb3IgYmV0d2VlbiAxIGFuZCAxMDAaRXRoaXMucGFnZV9zaXplID09IDAg'
+    'fHwgKHRoaXMucGFnZV9zaXplID49IDEgJiYgdGhpcy5wYWdlX3NpemUgPD0gMTAwKUIPCg1fZH'
+    'luYW1pY19vbmx5');
 
 @$core.Deprecated('Use listPlaylistsResponseDescriptor instead')
 const ListPlaylistsResponse$json = {
@@ -6606,16 +6606,16 @@ final $typed_data.Uint8List startPlaybackRequestDescriptor = $convert.base64Deco
     'ChRTdGFydFBsYXliYWNrUmVxdWVzdBIZCghtZWRpYV9pZBgBIAEoCVIHbWVkaWFJZBIfCgtwbG'
     'F5bGlzdF9pZBgCIAEoCVIKcGxheWxpc3RJZBI1CgZ0YXJnZXQYAyABKAsyHS5zeW5jdHYuY2xp'
     'ZW50LlByb3ZpZGVyVGFyZ2V0UgZ0YXJnZXQSPQoTY2xpZW50X29wZXJhdGlvbl9pZBgEIAEoCU'
-    'IIukgFcgOwAQFIAFIRY2xpZW50T3BlcmF0aW9uSWSIAQE6wwO6SL8DGpMBCh1zdGFydF9wbGF5'
+    'IIukgFcgOwAQFIAFIRY2xpZW50T3BlcmF0aW9uSWSIAQE6ywO6SJYBGpMBCh1zdGFydF9wbGF5'
     'YmFjay5keW5hbWljX3RhcmdldBIsdGFyZ2V0IHJlcXVpcmVzIHBsYXlsaXN0X2lkIHdpdGhvdX'
     'QgbWVkaWFfaWQaRCFoYXModGhpcy50YXJnZXQpIHx8ICh0aGlzLnBsYXlsaXN0X2lkICE9ICcn'
-    'ICYmIHRoaXMubWVkaWFfaWQgPT0gJycpGpIBChtzdGFydF9wbGF5YmFjay5jbGVhcl90YXJnZX'
-    'QSLXRhcmdldCBtdXN0IGJlIG9taXR0ZWQgd2hlbiBjbGVhcmluZyBwbGF5YmFjaxpEKHRoaXMu'
-    'bWVkaWFfaWQgIT0gJycgfHwgdGhpcy5wbGF5bGlzdF9pZCAhPSAnJykgfHwgIWhhcyh0aGlzLn'
-    'RhcmdldCkakQEKHnN0YXJ0X3BsYXliYWNrLnBsYXlsaXN0X3NvdXJjZRIscGxheWxpc3RfaWQg'
-    'd2l0aG91dCBtZWRpYV9pZCByZXF1aXJlcyB0YXJnZXQaQXRoaXMucGxheWxpc3RfaWQgPT0gJy'
-    'cgfHwgdGhpcy5tZWRpYV9pZCAhPSAnJyB8fCBoYXModGhpcy50YXJnZXQpQhYKFF9jbGllbnRf'
-    'b3BlcmF0aW9uX2lk');
+    'ICYmIHRoaXMubWVkaWFfaWQgPT0gJycpukiVARqSAQobc3RhcnRfcGxheWJhY2suY2xlYXJfdG'
+    'FyZ2V0Ei10YXJnZXQgbXVzdCBiZSBvbWl0dGVkIHdoZW4gY2xlYXJpbmcgcGxheWJhY2saRCh0'
+    'aGlzLm1lZGlhX2lkICE9ICcnIHx8IHRoaXMucGxheWxpc3RfaWQgIT0gJycpIHx8ICFoYXModG'
+    'hpcy50YXJnZXQpukiUARqRAQoec3RhcnRfcGxheWJhY2sucGxheWxpc3Rfc291cmNlEixwbGF5'
+    'bGlzdF9pZCB3aXRob3V0IG1lZGlhX2lkIHJlcXVpcmVzIHRhcmdldBpBdGhpcy5wbGF5bGlzdF'
+    '9pZCA9PSAnJyB8fCB0aGlzLm1lZGlhX2lkICE9ICcnIHx8IGhhcyh0aGlzLnRhcmdldClCFgoU'
+    'X2NsaWVudF9vcGVyYXRpb25faWQ=');
 
 @$core.Deprecated('Use stopPlaybackRequestDescriptor instead')
 const StopPlaybackRequest$json = {
@@ -6939,18 +6939,18 @@ final $typed_data.Uint8List updatePlaybackRequestDescriptor = $convert.base64Dec
     'ChVVcGRhdGVQbGF5YmFja1JlcXVlc3QSGQoIbWVkaWFfaWQYASABKAlSB21lZGlhSWQSHwoLcG'
     'xheWxpc3RfaWQYAiABKAlSCnBsYXlsaXN0SWQSNQoGdGFyZ2V0GAMgASgLMh0uc3luY3R2LmNs'
     'aWVudC5Qcm92aWRlclRhcmdldFIGdGFyZ2V0Ej0KE2NsaWVudF9vcGVyYXRpb25faWQYBCABKA'
-    'lCCLpIBXIDsAEBSABSEWNsaWVudE9wZXJhdGlvbklkiAEBOrIEukiuBBp+Ch11cGRhdGVfcGxh'
+    'lCCLpIBXIDsAEBSABSEWNsaWVudE9wZXJhdGlvbklkiAEBOr4EukiAARp+Ch11cGRhdGVfcGxh'
     'eWJhY2suc2luZ2xlX3RhcmdldBIrbWVkaWFfaWQgYW5kIHBsYXlsaXN0X2lkIGNhbm5vdCBib3'
     'RoIGJlIHNldBowISh0aGlzLm1lZGlhX2lkICE9ICcnICYmIHRoaXMucGxheWxpc3RfaWQgIT0g'
-    'JycpGpMBChx1cGRhdGVfcGxheWJhY2suY2xlYXJfdGFyZ2V0Ei10YXJnZXQgbXVzdCBiZSBvbW'
-    'l0dGVkIHdoZW4gY2xlYXJpbmcgcGxheWJhY2saRCh0aGlzLm1lZGlhX2lkICE9ICcnIHx8IHRo'
-    'aXMucGxheWxpc3RfaWQgIT0gJycpIHx8ICFoYXModGhpcy50YXJnZXQpGocBCh11cGRhdGVfcG'
-    'xheWJhY2suc3RhdGljX3RhcmdldBI8dGFyZ2V0IG11c3QgYmUgb21pdHRlZCB3aGVuIHN3aXRj'
-    'aGluZyB0byBhIHN0YXRpYyBtZWRpYSBpdGVtGih0aGlzLm1lZGlhX2lkID09ICcnIHx8ICFoYX'
-    'ModGhpcy50YXJnZXQpGosBCh91cGRhdGVfcGxheWJhY2sucGxheWxpc3RfdGFyZ2V0Ejx0YXJn'
-    'ZXQgaXMgcmVxdWlyZWQgd2hlbiBzd2l0Y2hpbmcgdG8gYSBkeW5hbWljIHBsYXlsaXN0IGl0ZW'
-    '0aKnRoaXMucGxheWxpc3RfaWQgPT0gJycgfHwgaGFzKHRoaXMudGFyZ2V0KUIWChRfY2xpZW50'
-    'X29wZXJhdGlvbl9pZA==');
+    'JycpukiWARqTAQocdXBkYXRlX3BsYXliYWNrLmNsZWFyX3RhcmdldBItdGFyZ2V0IG11c3QgYm'
+    'Ugb21pdHRlZCB3aGVuIGNsZWFyaW5nIHBsYXliYWNrGkQodGhpcy5tZWRpYV9pZCAhPSAnJyB8'
+    'fCB0aGlzLnBsYXlsaXN0X2lkICE9ICcnKSB8fCAhaGFzKHRoaXMudGFyZ2V0KbpIigEahwEKHX'
+    'VwZGF0ZV9wbGF5YmFjay5zdGF0aWNfdGFyZ2V0Ejx0YXJnZXQgbXVzdCBiZSBvbWl0dGVkIHdo'
+    'ZW4gc3dpdGNoaW5nIHRvIGEgc3RhdGljIG1lZGlhIGl0ZW0aKHRoaXMubWVkaWFfaWQgPT0gJy'
+    'cgfHwgIWhhcyh0aGlzLnRhcmdldCm6SI4BGosBCh91cGRhdGVfcGxheWJhY2sucGxheWxpc3Rf'
+    'dGFyZ2V0Ejx0YXJnZXQgaXMgcmVxdWlyZWQgd2hlbiBzd2l0Y2hpbmcgdG8gYSBkeW5hbWljIH'
+    'BsYXlsaXN0IGl0ZW0aKnRoaXMucGxheWxpc3RfaWQgPT0gJycgfHwgaGFzKHRoaXMudGFyZ2V0'
+    'KUIWChRfY2xpZW50X29wZXJhdGlvbl9pZA==');
 
 @$core.Deprecated('Use addMediaRequestDescriptor instead')
 const AddMediaRequest$json = {
@@ -6994,12 +6994,12 @@ const AddMediaRequest$json = {
 /// Descriptor for `AddMediaRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List addMediaRequestDescriptor = $convert.base64Decode(
     'Cg9BZGRNZWRpYVJlcXVlc3QSQgoLcGxheWxpc3RfaWQYASABKAlCHLpIGXIXEAEYQDIRXnBsX1'
-    'tBLVphLXowLTldKyRIAFIKcGxheWxpc3RJZIgBARJSChZwcm92aWRlcl9pbnN0YW5jZV9uYW1l'
-    'GAIgASgJQhy6SBlyFBhAMhBeW0EtWmEtejAtOV8tXSsk2AEBUhRwcm92aWRlckluc3RhbmNlTm'
-    'FtZRJUCg1zb3VyY2VfY29uZmlnGAMgASgLMicuc3luY3R2LnNvdXJjZV9jb25maWcuTWVkaWFT'
-    'b3VyY2VDb25maWdCBrpIA8gBAVIMc291cmNlQ29uZmlnEhwKBG5hbWUYBCABKAlCCLpIBXIDGP'
-    'QDUgRuYW1lEioKC2Rlc2NyaXB0aW9uGAUgASgJQgi6SAVyAxiIJ1ILZGVzY3JpcHRpb25CDgoM'
-    'X3BsYXlsaXN0X2lk');
+    'tBLVphLXowLTldKyRIAFIKcGxheWxpc3RJZIgBARJVChZwcm92aWRlcl9pbnN0YW5jZV9uYW1l'
+    'GAIgASgJQh+6SAPYAQG6SBZyFBhAMhBeW0EtWmEtejAtOV8tXSskUhRwcm92aWRlckluc3Rhbm'
+    'NlTmFtZRJUCg1zb3VyY2VfY29uZmlnGAMgASgLMicuc3luY3R2LnNvdXJjZV9jb25maWcuTWVk'
+    'aWFTb3VyY2VDb25maWdCBrpIA8gBAVIMc291cmNlQ29uZmlnEhwKBG5hbWUYBCABKAlCCLpIBX'
+    'IDGPQDUgRuYW1lEioKC2Rlc2NyaXB0aW9uGAUgASgJQgi6SAVyAxiIJ1ILZGVzY3JpcHRpb25C'
+    'DgoMX3BsYXlsaXN0X2lk');
 
 @$core.Deprecated('Use getMediaRequestDescriptor instead')
 const GetMediaRequest$json = {
@@ -7069,11 +7069,11 @@ final $typed_data.Uint8List deleteEntriesRequestDescriptor = $convert.base64Deco
     'ChREZWxldGVFbnRyaWVzUmVxdWVzdBJECgxwbGF5bGlzdF9pZHMYASADKAlCIbpIHpIBGyIZch'
     'cQARhAMhFecGxfW0EtWmEtejAtOV0rJFILcGxheWxpc3RJZHMSPwoJbWVkaWFfaWRzGAIgAygJ'
     'QiK6SB+SARwiGnIYEAEYQDISXm1lZF9bQS1aYS16MC05XSskUghtZWRpYUlkcxIUCgVmb3JjZR'
-    'gDIAEoCFIFZm9yY2U68wG6SO8BGm4KGGRlbGV0ZV9lbnRyaWVzLm5vbl9lbXB0eRIeZGVsZXRl'
-    'IHJlcXVlc3QgY2Fubm90IGJlIGVtcHR5GjJzaXplKHRoaXMucGxheWxpc3RfaWRzKSArIHNpem'
-    'UodGhpcy5tZWRpYV9pZHMpID4gMBp9ChpkZWxldGVfZW50cmllcy5tYXhfdGFyZ2V0cxIoZGVs'
-    'ZXRlIGJhdGNoIHNpemUgZXhjZWVkcyBtYXhpbXVtIG9mIDEwMBo1c2l6ZSh0aGlzLnBsYXlsaX'
-    'N0X2lkcykgKyBzaXplKHRoaXMubWVkaWFfaWRzKSA8PSAxMDA=');
+    'gDIAEoCFIFZm9yY2U69QG6SHAabgoYZGVsZXRlX2VudHJpZXMubm9uX2VtcHR5Eh5kZWxldGUg'
+    'cmVxdWVzdCBjYW5ub3QgYmUgZW1wdHkaMnNpemUodGhpcy5wbGF5bGlzdF9pZHMpICsgc2l6ZS'
+    'h0aGlzLm1lZGlhX2lkcykgPiAwukh/Gn0KGmRlbGV0ZV9lbnRyaWVzLm1heF90YXJnZXRzEihk'
+    'ZWxldGUgYmF0Y2ggc2l6ZSBleGNlZWRzIG1heGltdW0gb2YgMTAwGjVzaXplKHRoaXMucGxheW'
+    'xpc3RfaWRzKSArIHNpemUodGhpcy5tZWRpYV9pZHMpIDw9IDEwMA==');
 
 @$core.Deprecated('Use deleteEntriesResponseDescriptor instead')
 const DeleteEntriesResponse$json = {
@@ -7195,16 +7195,16 @@ final $typed_data.Uint8List listPlaylistItemsRequestDescriptor = $convert.base64
     'USOQoGY3Vyc29yGAQgASgLMh8uc3luY3R2LmNsaWVudC5DdXJzb3JQYWdpbmF0aW9uSABSBmN1'
     'cnNvchIkCglwYWdlX3NpemUYBSABKA1CB7pIBCoCGGRSCHBhZ2VTaXplEh8KBnNlYXJjaBgGIA'
     'EoCUIHukgEcgIYZFIGc2VhcmNoElcKD3NvdXJjZV9wcm92aWRlchgHIAEoDjIkLnN5bmN0di5z'
-    'b3VyY2VfY29uZmlnLlNvdXJjZVByb3ZpZGVyQgi6SAWCAQIQAVIOc291cmNlUHJvdmlkZXISUg'
-    'oWcHJvdmlkZXJfaW5zdGFuY2VfbmFtZRgIIAEoCUIcukgZchQYQDIQXltBLVphLXowLTlfLV0r'
-    'JNgBAVIUcHJvdmlkZXJJbnN0YW5jZU5hbWUSQQoHc29ydF9ieRgJIAEoDjIeLnN5bmN0di5jbG'
-    'llbnQuTWVkaWFMaXN0U29ydEJ5Qgi6SAWCAQIQAVIGc29ydEJ5Ek0KDnNvcnRfZGlyZWN0aW9u'
-    'GAogASgOMhwuc3luY3R2LmNsaWVudC5Tb3J0RGlyZWN0aW9uQgi6SAWCAQIQAVINc29ydERpcm'
-    'VjdGlvbhJXCgxhdmFpbGFiaWxpdHkYCyABKA4yKS5zeW5jdHYuY2xpZW50LlJlc291cmNlQXZh'
-    'aWxhYmlsaXR5RmlsdGVyQgi6SAWCAQIQAVIMYXZhaWxhYmlsaXR5EhgKB3JlZnJlc2gYDCABKA'
-    'hSB3JlZnJlc2gSXgoVcHJldmlld19zb3VyY2VfY29uZmlnGA0gASgLMiouc3luY3R2LnNvdXJj'
-    'ZV9jb25maWcuUGxheWxpc3RTb3VyY2VDb25maWdSE3ByZXZpZXdTb3VyY2VDb25maWdCDAoKcG'
-    'FnaW5hdGlvbg==');
+    'b3VyY2VfY29uZmlnLlNvdXJjZVByb3ZpZGVyQgi6SAWCAQIQAVIOc291cmNlUHJvdmlkZXISVQ'
+    'oWcHJvdmlkZXJfaW5zdGFuY2VfbmFtZRgIIAEoCUIfukgD2AEBukgWchQYQDIQXltBLVphLXow'
+    'LTlfLV0rJFIUcHJvdmlkZXJJbnN0YW5jZU5hbWUSQQoHc29ydF9ieRgJIAEoDjIeLnN5bmN0di'
+    '5jbGllbnQuTWVkaWFMaXN0U29ydEJ5Qgi6SAWCAQIQAVIGc29ydEJ5Ek0KDnNvcnRfZGlyZWN0'
+    'aW9uGAogASgOMhwuc3luY3R2LmNsaWVudC5Tb3J0RGlyZWN0aW9uQgi6SAWCAQIQAVINc29ydE'
+    'RpcmVjdGlvbhJXCgxhdmFpbGFiaWxpdHkYCyABKA4yKS5zeW5jdHYuY2xpZW50LlJlc291cmNl'
+    'QXZhaWxhYmlsaXR5RmlsdGVyQgi6SAWCAQIQAVIMYXZhaWxhYmlsaXR5EhgKB3JlZnJlc2gYDC'
+    'ABKAhSB3JlZnJlc2gSXgoVcHJldmlld19zb3VyY2VfY29uZmlnGA0gASgLMiouc3luY3R2LnNv'
+    'dXJjZV9jb25maWcuUGxheWxpc3RTb3VyY2VDb25maWdSE3ByZXZpZXdTb3VyY2VDb25maWdCDA'
+    'oKcGFnaW5hdGlvbg==');
 
 @$core.Deprecated('Use pagePaginationDescriptor instead')
 const PagePagination$json = {
@@ -7488,20 +7488,20 @@ final $typed_data.Uint8List moveMediaRequestDescriptor = $convert.base64Decode(
     'KyRIAVIQdGFyZ2V0UGxheWxpc3RJZIgBARIkCg5hbGxfZnJvbV9zY29wZRgEIAEoCFIMYWxsRn'
     'JvbVNjb3BlEkoKD2JlZm9yZV9tZWRpYV9pZBgFIAEoCUIdukgachgQARhAMhJebWVkX1tBLVph'
     'LXowLTldKyRIAlINYmVmb3JlTWVkaWFJZIgBARJICg5hZnRlcl9tZWRpYV9pZBgGIAEoCUIduk'
-    'gachgQARhAMhJebWVkX1tBLVphLXowLTldKyRIA1IMYWZ0ZXJNZWRpYUlkiAEBOtgEukjUBBqh'
+    'gachgQARhAMhJebWVkX1tBLVphLXowLTldKyRIA1IMYWZ0ZXJNZWRpYUlkiAEBOuQEukikARqh'
     'AQoRbW92ZV9tZWRpYS5hbmNob3ISO0F0IG1vc3Qgb25lIG9mIGJlZm9yZV9tZWRpYV9pZCBvci'
     'BhZnRlcl9tZWRpYV9pZCBtYXkgYmUgc2V0Gk8odGhpcy5iZWZvcmVfbWVkaWFfaWQgPT0gJycg'
-    'PyAwIDogMSkgKyAodGhpcy5hZnRlcl9tZWRpYV9pZCA9PSAnJyA/IDAgOiAxKSA8PSAxGokBCh'
-    'ptb3ZlX21lZGlhLnNjb3BlX3NlbGVjdGlvbhI4bWVkaWFfaWRzIGNhbm5vdCBiZSBwcm92aWRl'
-    'ZCB3aGVuIGFsbF9mcm9tX3Njb3BlIGlzIHRydWUaMSF0aGlzLmFsbF9mcm9tX3Njb3BlIHx8IH'
-    'NpemUodGhpcy5tZWRpYV9pZHMpID09IDAajQEKF21vdmVfbWVkaWEuc291cmNlX3Njb3BlEjxz'
-    'b3VyY2VfcGxheWxpc3RfaWQgaXMgb25seSB2YWxpZCB3aGVuIGFsbF9mcm9tX3Njb3BlIGlzIH'
-    'RydWUaNHRoaXMuYWxsX2Zyb21fc2NvcGUgfHwgdGhpcy5zb3VyY2VfcGxheWxpc3RfaWQgPT0g'
-    'JycakQEKHW1vdmVfbWVkaWEuZXhwbGljaXRfc2VsZWN0aW9uEj5BdCBsZWFzdCBvbmUgbWVkaW'
-    'FfaWQgaXMgcmVxdWlyZWQgd2hlbiBhbGxfZnJvbV9zY29wZSBpcyBmYWxzZRowdGhpcy5hbGxf'
-    'ZnJvbV9zY29wZSB8fCBzaXplKHRoaXMubWVkaWFfaWRzKSA+PSAxQhUKE19zb3VyY2VfcGxheW'
-    'xpc3RfaWRCFQoTX3RhcmdldF9wbGF5bGlzdF9pZEISChBfYmVmb3JlX21lZGlhX2lkQhEKD19h'
-    'ZnRlcl9tZWRpYV9pZA==');
+    'PyAwIDogMSkgKyAodGhpcy5hZnRlcl9tZWRpYV9pZCA9PSAnJyA/IDAgOiAxKSA8PSAxukiMAR'
+    'qJAQoabW92ZV9tZWRpYS5zY29wZV9zZWxlY3Rpb24SOG1lZGlhX2lkcyBjYW5ub3QgYmUgcHJv'
+    'dmlkZWQgd2hlbiBhbGxfZnJvbV9zY29wZSBpcyB0cnVlGjEhdGhpcy5hbGxfZnJvbV9zY29wZS'
+    'B8fCBzaXplKHRoaXMubWVkaWFfaWRzKSA9PSAwukiQARqNAQoXbW92ZV9tZWRpYS5zb3VyY2Vf'
+    'c2NvcGUSPHNvdXJjZV9wbGF5bGlzdF9pZCBpcyBvbmx5IHZhbGlkIHdoZW4gYWxsX2Zyb21fc2'
+    'NvcGUgaXMgdHJ1ZRo0dGhpcy5hbGxfZnJvbV9zY29wZSB8fCB0aGlzLnNvdXJjZV9wbGF5bGlz'
+    'dF9pZCA9PSAnJ7pIlAEakQEKHW1vdmVfbWVkaWEuZXhwbGljaXRfc2VsZWN0aW9uEj5BdCBsZW'
+    'FzdCBvbmUgbWVkaWFfaWQgaXMgcmVxdWlyZWQgd2hlbiBhbGxfZnJvbV9zY29wZSBpcyBmYWxz'
+    'ZRowdGhpcy5hbGxfZnJvbV9zY29wZSB8fCBzaXplKHRoaXMubWVkaWFfaWRzKSA+PSAxQhUKE1'
+    '9zb3VyY2VfcGxheWxpc3RfaWRCFQoTX3RhcmdldF9wbGF5bGlzdF9pZEISChBfYmVmb3JlX21l'
+    'ZGlhX2lkQhEKD19hZnRlcl9tZWRpYV9pZA==');
 
 @$core.Deprecated('Use moveMediaResponseDescriptor instead')
 const MoveMediaResponse$json = {
@@ -7592,8 +7592,8 @@ const ClearPlaylistRequest$json = {
 
 /// Descriptor for `ClearPlaylistRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List clearPlaylistRequestDescriptor = $convert.base64Decode(
-    'ChRDbGVhclBsYXlsaXN0UmVxdWVzdBJACgtwbGF5bGlzdF9pZBgBIAEoCUIfukgcchcQARhAMh'
-    'FecGxfW0EtWmEtejAtOV0rJNgBAVIKcGxheWxpc3RJZA==');
+    'ChRDbGVhclBsYXlsaXN0UmVxdWVzdBJDCgtwbGF5bGlzdF9pZBgBIAEoCUIiukgD2AEBukgZch'
+    'cQARhAMhFecGxfW0EtWmEtejAtOV0rJFIKcGxheWxpc3RJZA==');
 
 @$core.Deprecated('Use clearPlaylistResponseDescriptor instead')
 const ClearPlaylistResponse$json = {
@@ -10753,12 +10753,22 @@ const PlaybackMediaMetadata$json = {
     },
     {'1': 'codec', '3': 3, '4': 1, '5': 9, '9': 2, '10': 'codec', '17': true},
     {'1': 'fps', '3': 4, '4': 1, '5': 5, '9': 3, '10': 'fps', '17': true},
+    {
+      '1': 'fnos_audio_guid',
+      '3': 5,
+      '4': 1,
+      '5': 9,
+      '9': 4,
+      '10': 'fnosAudioGuid',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_resolution'},
     {'1': '_bitrate'},
     {'1': '_codec'},
     {'1': '_fps'},
+    {'1': '_fnos_audio_guid'},
   ],
 };
 
@@ -10766,8 +10776,9 @@ const PlaybackMediaMetadata$json = {
 final $typed_data.Uint8List playbackMediaMetadataDescriptor = $convert.base64Decode(
     'ChVQbGF5YmFja01lZGlhTWV0YWRhdGESIwoKcmVzb2x1dGlvbhgBIAEoCUgAUgpyZXNvbHV0aW'
     '9uiAEBEh0KB2JpdHJhdGUYAiABKANIAVIHYml0cmF0ZYgBARIZCgVjb2RlYxgDIAEoCUgCUgVj'
-    'b2RlY4gBARIVCgNmcHMYBCABKAVIA1IDZnBziAEBQg0KC19yZXNvbHV0aW9uQgoKCF9iaXRyYX'
-    'RlQggKBl9jb2RlY0IGCgRfZnBz');
+    'b2RlY4gBARIVCgNmcHMYBCABKAVIA1IDZnBziAEBEisKD2Zub3NfYXVkaW9fZ3VpZBgFIAEoCU'
+    'gEUg1mbm9zQXVkaW9HdWlkiAEBQg0KC19yZXNvbHV0aW9uQgoKCF9iaXRyYXRlQggKBl9jb2Rl'
+    'Y0IGCgRfZnBzQhIKEF9mbm9zX2F1ZGlvX2d1aWQ=');
 
 @$core.Deprecated('Use playbackSubtitleDescriptor instead')
 const PlaybackSubtitle$json = {
@@ -16990,12 +17001,12 @@ final $typed_data.Uint8List listRoomContentReportsRequestDescriptor = $convert.b
     'CnRhcmdldFR5cGUSUQoVdGFyZ2V0X21lbWJlcl91c2VyX2lkGAUgASgJQh66SBtyGRhAMhVeJH'
     'xedXNyX1tBLVphLXowLTldKyRSEnRhcmdldE1lbWJlclVzZXJJZBI8ChZ0YXJnZXRfY2hhdF9t'
     'ZXNzYWdlX2lkGAYgASgDQge6SAQiAigAUhN0YXJnZXRDaGF0TWVzc2FnZUlkEh8KBnNlYXJjaB'
-    'gHIAEoCUIHukgEcgIYeFIGc2VhcmNoOpsCukiXAhpuCh5yb29tLmxpc3RfY29udGVudF9yZXBv'
-    'cnRzLnBhZ2USKnBhZ2UgbXVzdCBiZSAwICh1c2UgZGVmYXVsdCkgb3IgYXQgbGVhc3QgMRogdG'
-    'hpcy5wYWdlID09IDAgfHwgdGhpcy5wYWdlID49IDEapAEKI3Jvb20ubGlzdF9jb250ZW50X3Jl'
-    'cG9ydHMucGFnZV9zaXplEjZwYWdlX3NpemUgbXVzdCBiZSAwICh1c2UgZGVmYXVsdCkgb3IgYm'
-    'V0d2VlbiAxIGFuZCAxMDAaRXRoaXMucGFnZV9zaXplID09IDAgfHwgKHRoaXMucGFnZV9zaXpl'
-    'ID49IDEgJiYgdGhpcy5wYWdlX3NpemUgPD0gMTAwKQ==');
+    'gHIAEoCUIHukgEcgIYeFIGc2VhcmNoOp4CukhwGm4KHnJvb20ubGlzdF9jb250ZW50X3JlcG9y'
+    'dHMucGFnZRIqcGFnZSBtdXN0IGJlIDAgKHVzZSBkZWZhdWx0KSBvciBhdCBsZWFzdCAxGiB0aG'
+    'lzLnBhZ2UgPT0gMCB8fCB0aGlzLnBhZ2UgPj0gMbpIpwEapAEKI3Jvb20ubGlzdF9jb250ZW50'
+    'X3JlcG9ydHMucGFnZV9zaXplEjZwYWdlX3NpemUgbXVzdCBiZSAwICh1c2UgZGVmYXVsdCkgb3'
+    'IgYmV0d2VlbiAxIGFuZCAxMDAaRXRoaXMucGFnZV9zaXplID09IDAgfHwgKHRoaXMucGFnZV9z'
+    'aXplID49IDEgJiYgdGhpcy5wYWdlX3NpemUgPD0gMTAwKQ==');
 
 @$core.Deprecated('Use listRoomContentReportsResponseDescriptor instead')
 const ListRoomContentReportsResponse$json = {
@@ -17387,12 +17398,12 @@ final $typed_data.Uint8List searchChatMessagesRequestDescriptor = $convert.base6
     'ChlTZWFyY2hDaGF0TWVzc2FnZXNSZXF1ZXN0Eh0KBXF1ZXJ5GAEgASgJQge6SARyAhh4UgVxdW'
     'VyeRIWCgZjdXJzb3IYAiABKAlSBmN1cnNvchIUCgVsaW1pdBgDIAEoBVIFbGltaXQSJwoPaW5j'
     'bHVkZV9kZWxldGVkGAQgASgIUg5pbmNsdWRlRGVsZXRlZBI3Cgd1c2VyX2lkGAUgASgJQh66SB'
-    'tyGRhAMhVeJHxedXNyX1tBLVphLXowLTldKyRSBnVzZXJJZDqOArpIigIaegoac2VhcmNoX2No'
-    'YXRfbWVzc2FnZXMucXVlcnkSKnF1ZXJ5IG11c3QgYmUgYmV0d2VlbiAyIGFuZCAxMjAgY2hhcm'
-    'FjdGVycxowc2l6ZSh0aGlzLnF1ZXJ5KSA+PSAyICYmIHNpemUodGhpcy5xdWVyeSkgPD0gMTIw'
-    'GosBChpzZWFyY2hfY2hhdF9tZXNzYWdlcy5saW1pdBIybGltaXQgbXVzdCBiZSAwICh1c2UgZG'
-    'VmYXVsdCkgb3IgYmV0d2VlbiAxIGFuZCAxMDAaOXRoaXMubGltaXQgPT0gMCB8fCAodGhpcy5s'
-    'aW1pdCA+PSAxICYmIHRoaXMubGltaXQgPD0gMTAwKQ==');
+    'tyGRhAMhVeJHxedXNyX1tBLVphLXowLTldKyRSBnVzZXJJZDqRArpIfBp6ChpzZWFyY2hfY2hh'
+    'dF9tZXNzYWdlcy5xdWVyeRIqcXVlcnkgbXVzdCBiZSBiZXR3ZWVuIDIgYW5kIDEyMCBjaGFyYW'
+    'N0ZXJzGjBzaXplKHRoaXMucXVlcnkpID49IDIgJiYgc2l6ZSh0aGlzLnF1ZXJ5KSA8PSAxMjC6'
+    'SI4BGosBChpzZWFyY2hfY2hhdF9tZXNzYWdlcy5saW1pdBIybGltaXQgbXVzdCBiZSAwICh1c2'
+    'UgZGVmYXVsdCkgb3IgYmV0d2VlbiAxIGFuZCAxMDAaOXRoaXMubGltaXQgPT0gMCB8fCAodGhp'
+    'cy5saW1pdCA+PSAxICYmIHRoaXMubGltaXQgPD0gMTAwKQ==');
 
 @$core.Deprecated('Use searchChatMessagesResponseDescriptor instead')
 const SearchChatMessagesResponse$json = {
@@ -17939,12 +17950,12 @@ final $typed_data.Uint8List listMyRoomsRequestDescriptor = $convert.base64Decode
     'dHYuY2xpZW50Lk15Um9vbVJlbGF0aW9uQgi6SAWCAQIQAVIIcmVsYXRpb24SQgoHc29ydF9ieR'
     'gHIAEoDjIfLnN5bmN0di5jbGllbnQuTXlSb29tTGlzdFNvcnRCeUIIukgFggECEAFSBnNvcnRC'
     'eRJNCg5zb3J0X2RpcmVjdGlvbhgIIAEoDjIcLnN5bmN0di5jbGllbnQuU29ydERpcmVjdGlvbk'
-    'IIukgFggECEAFSDXNvcnREaXJlY3Rpb246gwK6SP8BGmIKEmxpc3RfbXlfcm9vbXMucGFnZRIq'
-    'cGFnZSBtdXN0IGJlIDAgKHVzZSBkZWZhdWx0KSBvciBhdCBsZWFzdCAxGiB0aGlzLnBhZ2UgPT'
-    '0gMCB8fCB0aGlzLnBhZ2UgPj0gMRqYAQoXbGlzdF9teV9yb29tcy5wYWdlX3NpemUSNnBhZ2Vf'
-    'c2l6ZSBtdXN0IGJlIDAgKHVzZSBkZWZhdWx0KSBvciBiZXR3ZWVuIDEgYW5kIDEwMBpFdGhpcy'
-    '5wYWdlX3NpemUgPT0gMCB8fCAodGhpcy5wYWdlX3NpemUgPj0gMSAmJiB0aGlzLnBhZ2Vfc2l6'
-    'ZSA8PSAxMDApQgwKCl9pc19iYW5uZWQ=');
+    'IIukgFggECEAFSDXNvcnREaXJlY3Rpb246hgK6SGQaYgoSbGlzdF9teV9yb29tcy5wYWdlEipw'
+    'YWdlIG11c3QgYmUgMCAodXNlIGRlZmF1bHQpIG9yIGF0IGxlYXN0IDEaIHRoaXMucGFnZSA9PS'
+    'AwIHx8IHRoaXMucGFnZSA+PSAxukibARqYAQoXbGlzdF9teV9yb29tcy5wYWdlX3NpemUSNnBh'
+    'Z2Vfc2l6ZSBtdXN0IGJlIDAgKHVzZSBkZWZhdWx0KSBvciBiZXR3ZWVuIDEgYW5kIDEwMBpFdG'
+    'hpcy5wYWdlX3NpemUgPT0gMCB8fCAodGhpcy5wYWdlX3NpemUgPj0gMSAmJiB0aGlzLnBhZ2Vf'
+    'c2l6ZSA8PSAxMDApQgwKCl9pc19iYW5uZWQ=');
 
 @$core.Deprecated('Use listMyRoomsResponseDescriptor instead')
 const ListMyRoomsResponse$json = {
@@ -18089,12 +18100,12 @@ const ListFavoriteRoomsRequest$json = {
 /// Descriptor for `ListFavoriteRoomsRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List listFavoriteRoomsRequestDescriptor = $convert.base64Decode(
     'ChhMaXN0RmF2b3JpdGVSb29tc1JlcXVlc3QSEgoEcGFnZRgBIAEoBVIEcGFnZRIbCglwYWdlX3'
-    'NpemUYAiABKAVSCHBhZ2VTaXplEh8KBnNlYXJjaBgDIAEoCUIHukgEcgIYZFIGc2VhcmNoOo8C'
-    'ukiLAhpoChhsaXN0X2Zhdm9yaXRlX3Jvb21zLnBhZ2USKnBhZ2UgbXVzdCBiZSAwICh1c2UgZG'
-    'VmYXVsdCkgb3IgYXQgbGVhc3QgMRogdGhpcy5wYWdlID09IDAgfHwgdGhpcy5wYWdlID49IDEa'
-    'ngEKHWxpc3RfZmF2b3JpdGVfcm9vbXMucGFnZV9zaXplEjZwYWdlX3NpemUgbXVzdCBiZSAwIC'
-    'h1c2UgZGVmYXVsdCkgb3IgYmV0d2VlbiAxIGFuZCAxMDAaRXRoaXMucGFnZV9zaXplID09IDAg'
-    'fHwgKHRoaXMucGFnZV9zaXplID49IDEgJiYgdGhpcy5wYWdlX3NpemUgPD0gMTAwKQ==');
+    'NpemUYAiABKAVSCHBhZ2VTaXplEh8KBnNlYXJjaBgDIAEoCUIHukgEcgIYZFIGc2VhcmNoOpIC'
+    'ukhqGmgKGGxpc3RfZmF2b3JpdGVfcm9vbXMucGFnZRIqcGFnZSBtdXN0IGJlIDAgKHVzZSBkZW'
+    'ZhdWx0KSBvciBhdCBsZWFzdCAxGiB0aGlzLnBhZ2UgPT0gMCB8fCB0aGlzLnBhZ2UgPj0gMbpI'
+    'oQEangEKHWxpc3RfZmF2b3JpdGVfcm9vbXMucGFnZV9zaXplEjZwYWdlX3NpemUgbXVzdCBiZS'
+    'AwICh1c2UgZGVmYXVsdCkgb3IgYmV0d2VlbiAxIGFuZCAxMDAaRXRoaXMucGFnZV9zaXplID09'
+    'IDAgfHwgKHRoaXMucGFnZV9zaXplID49IDEgJiYgdGhpcy5wYWdlX3NpemUgPD0gMTAwKQ==');
 
 @$core.Deprecated('Use listFavoriteRoomsResponseDescriptor instead')
 const ListFavoriteRoomsResponse$json = {
@@ -19524,13 +19535,13 @@ final $typed_data.Uint8List listNotificationsRequestDescriptor = $convert.base64
     'q6SAeCAQQQASAASAFSEG5vdGlmaWNhdGlvblR5cGWIAQESHwoGc2VhcmNoGAUgASgJQge6SARy'
     'AhhkUgZzZWFyY2gSSAoHc29ydF9ieRgGIAEoDjIlLnN5bmN0di5jbGllbnQuTm90aWZpY2F0aW'
     '9uTGlzdFNvcnRCeUIIukgFggECEAFSBnNvcnRCeRJNCg5zb3J0X2RpcmVjdGlvbhgHIAEoDjIc'
-    'LnN5bmN0di5jbGllbnQuU29ydERpcmVjdGlvbkIIukgFggECEAFSDXNvcnREaXJlY3Rpb246jQ'
-    'K6SIkCGmcKF2xpc3Rfbm90aWZpY2F0aW9ucy5wYWdlEipwYWdlIG11c3QgYmUgMCAodXNlIGRl'
-    'ZmF1bHQpIG9yIGF0IGxlYXN0IDEaIHRoaXMucGFnZSA9PSAwIHx8IHRoaXMucGFnZSA+PSAxGp'
-    '0BChxsaXN0X25vdGlmaWNhdGlvbnMucGFnZV9zaXplEjZwYWdlX3NpemUgbXVzdCBiZSAwICh1'
-    'c2UgZGVmYXVsdCkgb3IgYmV0d2VlbiAxIGFuZCAxMDAaRXRoaXMucGFnZV9zaXplID09IDAgfH'
-    'wgKHRoaXMucGFnZV9zaXplID49IDEgJiYgdGhpcy5wYWdlX3NpemUgPD0gMTAwKUIKCghfaXNf'
-    'cmVhZEIUChJfbm90aWZpY2F0aW9uX3R5cGU=');
+    'LnN5bmN0di5jbGllbnQuU29ydERpcmVjdGlvbkIIukgFggECEAFSDXNvcnREaXJlY3Rpb246kA'
+    'K6SGkaZwoXbGlzdF9ub3RpZmljYXRpb25zLnBhZ2USKnBhZ2UgbXVzdCBiZSAwICh1c2UgZGVm'
+    'YXVsdCkgb3IgYXQgbGVhc3QgMRogdGhpcy5wYWdlID09IDAgfHwgdGhpcy5wYWdlID49IDG6SK'
+    'ABGp0BChxsaXN0X25vdGlmaWNhdGlvbnMucGFnZV9zaXplEjZwYWdlX3NpemUgbXVzdCBiZSAw'
+    'ICh1c2UgZGVmYXVsdCkgb3IgYmV0d2VlbiAxIGFuZCAxMDAaRXRoaXMucGFnZV9zaXplID09ID'
+    'AgfHwgKHRoaXMucGFnZV9zaXplID49IDEgJiYgdGhpcy5wYWdlX3NpemUgPD0gMTAwKUIKCghf'
+    'aXNfcmVhZEIUChJfbm90aWZpY2F0aW9uX3R5cGU=');
 
 @$core.Deprecated('Use listNotificationsResponseDescriptor instead')
 const ListNotificationsResponse$json = {
