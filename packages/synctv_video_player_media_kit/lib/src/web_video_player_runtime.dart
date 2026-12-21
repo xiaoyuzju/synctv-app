@@ -109,6 +109,10 @@ class WebVideoPlayerRuntime
   bool _disposed = false;
   int _mediaGeneration = 0;
   Timer? _initializationTimeoutTimer;
+  Timer? _fnosSamples;
+  final _waiting = Stopwatch();
+  int _stalls = 0;
+  bool _played = false;
   web.EventHandler? _onContextMenu;
   web.EventHandler? _onEnterPictureInPicture;
   web.EventHandler? _onLeavePictureInPicture;
@@ -181,6 +185,14 @@ class WebVideoPlayerRuntime
       nativeHls: _video.canPlayType('application/vnd.apple.mpegurl').isNotEmpty,
     );
     _engineKind = engine;
+    if (transport == WebPlaybackTransport.hls &&
+        !isLive &&
+        isFnosWebResource(uri, Uri.base)) {
+      _fnosSamples = Timer.periodic(
+        const Duration(seconds: 15),
+        (_) => _sampleFnos(resolvedUri),
+      );
+    }
 
     switch (engine) {
       case WebPlaybackEngine.progressive || WebPlaybackEngine.nativeHls:
@@ -220,8 +232,13 @@ class WebVideoPlayerRuntime
     }
     final config = <String, Object?>{
       'enableWorker': true,
-      'lowLatencyMode': true,
-      'backBufferLength': 60,
+      'lowLatencyMode': _fnosSamples == null,
+      'backBufferLength': _fnosSamples == null ? 60 : 20,
+      if (_fnosSamples != null) ...{
+        'maxBufferLength': 48,
+        'maxMaxBufferLength': 64,
+        'maxBufferSize': 96000000,
+      },
     }.jsify();
     final hls = constructor.callAsConstructor<JSObject>(config);
     _engine = hls;
@@ -763,8 +780,21 @@ class WebVideoPlayerRuntime
       _video.onLoadedMetadata.listen(_notifyInitialized),
       _video.onCanPlay.listen(_notifyInitialized),
       _video.onCanPlayThrough.listen((_) => _setBuffering(false)),
-      _video.onPlaying.listen((_) => _setBuffering(false)),
+      _video.onPlaying.listen((_) {
+        _played = true;
+        _waiting.stop();
+        _setBuffering(false);
+      }),
+      _video.onSeeking.listen((_) => _waiting.stop()),
       _video.onWaiting.listen((_) {
+        if (_fnosSamples != null &&
+            _played &&
+            !_video.paused &&
+            !_video.seeking &&
+            !_waiting.isRunning) {
+          _stalls++;
+          _waiting.start();
+        }
         _setBuffering(true);
         _sendBufferingRanges();
       }),
@@ -778,6 +808,7 @@ class WebVideoPlayerRuntime
         );
       }),
       _video.onPause.listen((_) {
+        _waiting.stop();
         _sendEvent(
           VideoEvent(
             eventType: VideoEventType.isPlayingStateUpdate,
@@ -850,18 +881,52 @@ class WebVideoPlayerRuntime
     );
   }
 
+  // Aggregate actual starvation separately from user seeks, startup and
+  // pauses. Never send a media URL or headers to an external analytics host.
+  void _sampleFnos(String uri) {
+    if (_disposed || _video.paused || _video.ended || !_initialized) return;
+    final time = _video.currentTime;
+    var ahead = 0.0;
+    final ranges = _video.buffered;
+    for (var i = 0; i < ranges.length; i++) {
+      if (ranges.start(i) <= time && time <= ranges.end(i)) {
+        ahead = ranges.end(i) - time;
+        break;
+      }
+    }
+    final dropped = _video.has('getVideoPlaybackQuality')
+        ? _video.getVideoPlaybackQuality().droppedVideoFrames
+        : 0;
+    final report = [
+      _video.videoHeight,
+      (time * 1000).round(),
+      (ahead * 1000).round(),
+      _stalls,
+      _waiting.elapsedMilliseconds,
+      dropped,
+    ].join(',');
+    web.XMLHttpRequest()
+      ..open('HEAD', uri)
+      ..timeout = 10000
+      ..setRequestHeader('X-SyncTV-Playback', report)
+      ..send();
+  }
+
   void _scheduleInitializationTimeout() {
     _initializationTimeoutTimer?.cancel();
-    _initializationTimeoutTimer = Timer(const Duration(seconds: 15), () {
-      if (_initialized || _disposed) return;
-      reportOpenError(
-        PlatformException(
-          code: 'web_media_initialization_timeout',
-          message: 'The browser did not receive playable video metadata.',
-        ),
-        StackTrace.current,
-      );
-    });
+    _initializationTimeoutTimer = Timer(
+      Duration(seconds: _fnosSamples == null ? 15 : 40),
+      () {
+        if (_initialized || _disposed) return;
+        reportOpenError(
+          PlatformException(
+            code: 'web_media_initialization_timeout',
+            message: 'The browser did not receive playable video metadata.',
+          ),
+          StackTrace.current,
+        );
+      },
+    );
   }
 
   void _setBuffering(bool buffering) {
@@ -1015,6 +1080,13 @@ class WebVideoPlayerRuntime
   }
 
   Future<void> _resetMedia() async {
+    _fnosSamples?.cancel();
+    _fnosSamples = null;
+    _played = false;
+    _stalls = 0;
+    _waiting
+      ..stop()
+      ..reset();
     _playback.pause();
     _initialized = false;
     _initializationTimeoutTimer?.cancel();

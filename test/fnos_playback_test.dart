@@ -1,10 +1,21 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:synctv_video_player_media_kit/src/web_playback_engine.dart';
 import 'package:synctv_app/contracts/synctv_models.dart';
 import 'package:synctv_app/features/room/application/subtitle_selection_controller.dart';
 import 'package:synctv_app/features/room/data/fnos_playback_preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  test('only send FNOS playback samples to our own HLS resource', () {
+    final origin = Uri.parse('https://watch.test:8443/');
+    const path = '/api/playback-providers/r/fnos/v/resources/proxy_direct/5';
+    bool allowed(String url) => isFnosWebResource(Uri.parse(url), origin);
+    expect(allowed('${origin.origin}$path?burnSubtitle=1'), isTrue);
+    expect(allowed('https://other.test$path'), isFalse);
+    expect(allowed('https://watch.test$path'), isFalse);
+    expect(allowed('${origin.origin}$path/other'), isFalse);
+    expect(allowed('https://watch.test:8443/file.m3u8'), isFalse);
+  });
   const mode = SyncTvPlaybackModeOption(
     key: 'proxy_direct',
     fnosFile: 'file',

@@ -2,6 +2,12 @@ enum WebPlaybackEngine { progressive, nativeHls, hlsJs, dashJs, mpegTsJs }
 
 enum WebPlaybackTransport { progressive, hls, dash, flv, mpegTs }
 
+bool isFnosWebResource(Uri uri, Uri origin) =>
+    (uri.scheme == 'http' || uri.scheme == 'https') &&
+    uri.origin == origin.origin &&
+    RegExp(r'/api/playback-providers/[^/]+/fnos/[^/]+/resources/[^/]+/[0-9]+$')
+        .hasMatch(uri.path);
+
 WebPlaybackTransport detectWebPlaybackTransport({
   required String? formatHint,
   required Uri uri,
